@@ -6,7 +6,7 @@
 //   只讀公開欄位；價格帶、Drive連結、頁面內文都不讀
 //
 // 產出：src/data/projects.generated.json、public/img/projects/<slug>.webp
-// 地圖座標：用 OpenStreetMap Nominatim 把地址轉成經緯度，結果存在 scripts/geocode-cache.json（要修正某個點就直接改這個檔）
+// 地圖座標：優先讀 Notion「緯度／經度」；沒填的才用 OpenStreetMap Nominatim 把地址轉成經緯度，結果存在 scripts/geocode-cache.json（要修正某個點就直接改這個檔）
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
@@ -46,6 +46,7 @@ async function queryAll() {
 }
 
 const text = (p) => (p?.title ?? p?.rich_text ?? []).map((t) => t.plain_text).join('').trim();
+const num = (p) => (typeof p?.number === 'number' ? p.number : null);
 const select = (p) => p?.select?.name ?? '';
 const checked = (p) => p?.checkbox === true;
 // 去掉括號裡的內部備註，例如「DCF Property(建築:…;代理:…)」→「DCF Property」
@@ -171,7 +172,10 @@ for (const r of publicRows) {
     desc: text(p['網站簡介']),
     developer: beforeParen(text(p['開發商'])),
     address: beforeParen(text(p['地址'])),
-    geo: await geocode(beforeParen(text(p['地址'])), text(p['區域']), city),
+    // Notion 的「緯度／經度」優先；沒填才用地址向 Nominatim 查
+    geo: num(p['緯度']) !== null && num(p['經度']) !== null
+      ? [Number(num(p['緯度']).toFixed(5)), Number(num(p['經度']).toFixed(5))]
+      : await geocode(beforeParen(text(p['地址'])), text(p['區域']), city),
     completion: p['預計完工']?.date?.start ?? '',
     featured: checked(p['首頁精選']),
     ...(await downloadCover(p['封面照']?.files, slug)
