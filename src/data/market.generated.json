@@ -1,42 +1,42 @@
 {
-  "asAt": "31 October 2026",
+  "asAt": "30 November 2026",
   "source": "Cotality Home Value Index",
-  "sourceUrl": "https://discover.cotality.com/hubfs/COTALITY%20HVI%20NOV%202026%20FINAL.pdf",
-  "updated": "2026-11-10",
+  "sourceUrl": "https://discover.cotality.com/hubfs/Article-Reports/COTALITY%20HVI%20DEC%202026%20FINAL.pdf",
+  "updated": "2026-12-02",
   "national": {
-    "month": -1.2,
-    "annual": -2.8
+    "month": -1.7,
+    "annual": -5.8
   },
   "cities": {
     "sydney": {
-      "house": 1438090,
-      "unit": 857872,
-      "month": -1.6,
-      "annual": -9.4
+      "house": 1403117,
+      "unit": 850696,
+      "month": -2,
+      "annual": -11.7
     },
     "melbourne": {
-      "house": 906067,
-      "unit": 620996,
-      "month": -0.8,
-      "annual": -7.6
+      "house": 900609,
+      "unit": 618058,
+      "month": -0.9,
+      "annual": -8.6
     },
     "brisbane": {
-      "house": 1111530,
-      "unit": 811084,
-      "month": -2,
-      "annual": 0.4
+      "house": 1072369,
+      "unit": 776624,
+      "month": -3,
+      "annual": -5.1
     },
     "adelaide": {
-      "house": 977551,
-      "unit": 661647,
-      "month": -1.2,
-      "annual": 3.7
+      "house": 962292,
+      "unit": 651996,
+      "month": -1.6,
+      "annual": 0.6
     },
     "perth": {
-      "house": 982146,
-      "unit": 692036,
-      "month": -1.7,
-      "annual": 3.9
+      "house": 945565,
+      "unit": 668850,
+      "month": -2.5,
+      "annual": -2.6
     }
   }
 }
