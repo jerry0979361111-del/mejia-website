@@ -758,3 +758,24 @@
 # 2026-12 月報：重複週報（利率資訊有誤）合併到 -2 那篇
 /insights/australia-property-weekly-2026-08-08-to-08-15/ /insights/australia-property-weekly-2026-08-08-to-08-15-2/ 301
 /insights/australia-property-weekly-2026-08-08-to-08-15 /insights/australia-property-weekly-2026-08-08-to-08-15-2/ 301
+
+# 2026-12 Search Console 404 清理：舊 WordPress 網址的整類轉址（放最後，前面較精準的規則優先）
+/property-city/* /projects/ 301
+/property-state/* /projects/ 301
+/property-type/* /projects/ 301
+/property-category/* /projects/ 301
+/property/* /projects/ 301
+/cm_estate/* /projects/ 301
+/es_label/* /projects/ 301
+/es_neighborhood/* /projects/ 301
+/cm_market_news/* /insights/ 301
+/faq-category/* /faq/ 301
+/faq/*/feed/ /faq/ 301
+/consultation-jerry /contact/ 301
+/consultation-jerry/ /contact/ 301
+/consultation-lucy /contact/ 301
+/consultation-lucy/ /contact/ 301
+/20241026_workshop /insights/ 301
+/20241026_workshop/ /insights/ 301
+/en/ / 301
+/author/* /about/ 301
