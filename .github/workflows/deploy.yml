@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch: {}
+  # 每天台灣 04:00 自動部署，讓 Notion 的建案變更隔天自動上線
+  schedule:
+    - cron: "0 20 * * *"
 
 concurrency:
   group: deploy-production
