@@ -1,0 +1,68 @@
+---
+// 建案頁的結構化區塊（有整理資料的建案才顯示）：規格總覽、房型與面積、社區設施、室內配備、周邊生活機能。
+// 資料放在 src/data/project-details/<slug>.json，只依開發商樓書、房型圖、資料表與官網整理（規則見 文章/寫作規範.md「建案評析」）。
+interface Row { type: string; bath?: string; car?: string; internal: string; external: string }
+export interface Details {
+  updated: string;
+  sources: { name: string; url?: string; date?: string }[];
+  specs: [string, string][];
+  floorplans?: { note?: string; rows: Row[] };
+  amenities?: string[];
+  interiors?: string[];
+  nearby?: Record<string, string[]>;
+  nearbyNote?: string;
+}
+interface Props { details: Details; name: string }
+const { details: d, name } = Astro.props;
+---
+<div class="pj-detail">
+  <h2 class="gallery-title">建案規格總覽</h2>
+  <dl class="facts pj-specs">
+    {d.specs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+  </dl>
+
+  {d.floorplans && (
+    <>
+      <h2 class="gallery-title">房型與面積 <span>單位：平方公尺（sqm）</span></h2>
+      <div class="pj-table-wrap">
+        <table class="pj-table">
+          <thead><tr><th>房型</th><th>衛浴／車位</th><th>室內 Internal</th><th>陽台／庭院 External</th></tr></thead>
+          <tbody>
+            {d.floorplans.rows.map((r) => (
+              <tr><td>{r.type}</td><td>{[r.bath, r.car].filter(Boolean).join('、')}</td><td>{r.internal}</td><td>{r.external}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {d.floorplans.note && <p class="pj-note">{d.floorplans.note}</p>}
+    </>
+  )}
+
+  {(d.amenities?.length || d.interiors?.length) && (
+    <div class="pj-cols">
+      {d.amenities?.length && (
+        <div><h2 class="gallery-title">社區設施</h2><ul class="pj-list">{d.amenities.map((x) => <li>{x}</li>)}</ul></div>
+      )}
+      {d.interiors?.length && (
+        <div><h2 class="gallery-title">室內裝修與家電</h2><ul class="pj-list">{d.interiors.map((x) => <li>{x}</li>)}</ul></div>
+      )}
+    </div>
+  )}
+
+  {d.nearby && (
+    <>
+      <h2 class="gallery-title">地段與生活機能</h2>
+      <div class="pj-cols">
+        {Object.entries(d.nearby).map(([k, items]) => (
+          <div><h3 class="pj-sub">{k}</h3><ul class="pj-list">{items.map((x) => <li>{x}</li>)}</ul></div>
+        ))}
+      </div>
+      {d.nearbyNote && <p class="pj-note">{d.nearbyNote}</p>}
+    </>
+  )}
+
+  <p class="pj-note pj-src">
+    資料來源：{d.sources.map((s, i) => <>{i > 0 && '、'}{s.url ? <a href={s.url} target="_blank" rel="noopener">{s.name}</a> : s.name}{s.date && `（${s.date}）`}</>)}。
+    {name} 資料整理於 {d.updated}，規格、房型與完工時間以開發商最新資料與買賣合約為準。
+  </p>
+</div>

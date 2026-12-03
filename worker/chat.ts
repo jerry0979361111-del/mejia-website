@@ -28,7 +28,7 @@ async function loadIndex(env: ChatEnv, origin: string): Promise<Doc[]> {
   return indexCache;
 }
 
-const INSTRUCTIONS = `你是「Mejia 美家」官網的站內助理，幫台灣買家在網站上找到澳洲新建案、文章與購房資訊。
+const INSTRUCTIONS = `你是「澳洲美家 Mejia」官網的站內助理，幫台灣買家在網站上找到澳洲新建案、文章與購房資訊。
 規則：
 1. 只能根據「參考資料」回答，不可使用參考資料以外的知識，不可自行推測或編造價格、日期、稅率、政策或建案。
 2. 參考資料不足以回答時，直接說明網站上沒有這部分資訊，建議留下聯絡方式由顧問回覆。

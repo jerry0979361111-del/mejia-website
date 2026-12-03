@@ -23,7 +23,7 @@ const socials = (Object.keys(icons) as (keyof typeof icons)[])
   .filter((k) => p.social[k] || (k === 'wechat' && p.social.wechatId))
   .map((k) => ({ k, label: icons[k].title, path: icons[k].path, color: `#${icons[k].hex}`, url: p.social[k], copy: k === 'wechat' && !p.social.wechat ? p.social.wechatId : undefined }));
 ---
-<BaseLayout title={`${m.name}｜${p.title}｜Mejia 美家`} description={p.quote} image={m.imgLg}>
+<BaseLayout title={`${m.name}｜${p.title}｜澳洲美家 Mejia`} description={p.quote} image={m.imgLg}>
   <section class="page-head agent-head">
     <div class="wrap">
       <nav class="crumbs" aria-label="麵包屑"><a href="/">首頁</a><span aria-hidden="true">/</span><a href="/#team">美家團隊</a><span aria-hidden="true">/</span><span>{m.name}</span></nav>

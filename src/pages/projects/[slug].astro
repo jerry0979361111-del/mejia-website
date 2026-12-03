@@ -5,6 +5,8 @@ import PropertyCard from '../../components/PropertyCard.astro';
 import ContactSection from '../../components/ContactSection.astro';
 import ShareButton from '../../components/ShareButton.astro';
 import ProjectLocation from '../../components/ProjectLocation.astro';
+import ProjectDetails, { type Details } from '../../components/ProjectDetails.astro';
+import ProjectNearby from '../../components/ProjectNearby.astro';
 import { cityName } from '../../data/cities';
 import { projects, projectUrl, typeLabel, stageLabel, type Project } from '../../data/projects';
 import { site } from '../../data/site';
@@ -29,9 +31,13 @@ const facts: [string, string][] = [
   ['地址', p.address],
 ].filter(([, v]) => v) as [string, string][];
 
+// 有整理過的建案才有結構化資料（src/data/project-details/<slug>.json）
+const detailFiles = import.meta.glob<Details>('../../data/project-details/*.json', { eager: true, import: 'default' });
+const details = detailFiles[`../../data/project-details/${p.slug}.json`];
+
 const related = projects.filter((x) => x.city === p.city && x.slug !== p.slug).slice(0, 3);
 ---
-<BaseLayout title={`${p.name}｜${cityName(p.city)}新建案｜Mejia 美家`} description={p.desc} image={p.image || undefined}>
+<BaseLayout title={`${p.name}｜${cityName(p.city)}新建案｜澳洲美家 Mejia`} description={p.desc} image={p.image || undefined}>
   <section style="padding-top:clamp(28px,4vw,44px)">
     <div class="wrap">
       <nav class="crumbs" aria-label="麵包屑">
@@ -51,6 +57,7 @@ const related = projects.filter((x) => x.city === p.city && x.slug !== p.slug).s
           <dl class="facts">
             {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
+          {details && <ProjectDetails details={details} name={p.name} />}
           {p.gallery.length > 0 && (
             <div class="gallery">
               <h2 class="gallery-title">建案相簿 <span>{p.gallery.length} 張</span></h2>
@@ -64,6 +71,7 @@ const related = projects.filter((x) => x.city === p.city && x.slug !== p.slug).s
             </div>
           )}
           <ProjectLocation project={p} />
+          <ProjectNearby geo={p.geo} />
         </div>
 
         <aside class="pj-side">

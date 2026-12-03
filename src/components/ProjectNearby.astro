@@ -1,0 +1,52 @@
+---
+// 周邊交通與學校（所有有座標的建案自動計算）：最近的火車站、電車／輕軌站、渡輪碼頭、大學與中學。
+// 車站：src/data/stations.json（scripts/stations/build_stations.py）；學校：public/data/schools.json（scripts/schools/build_schools.py）。
+// 距離是地圖直線距離，不是步行或車程距離，頁面上會註明。
+import stations from '../data/stations.json';
+import schools from '../../public/data/schools.json';
+
+interface Props { geo: [number, number] | null }
+const { geo } = Astro.props;
+
+type Pt = { name: string; geo: [number, number]; k?: string; t?: string; zh?: string };
+const km = ([a, b]: [number, number], [c, d]: [number, number]) => {
+  const r = Math.PI / 180, x = (d - b) * r * Math.cos(((a + c) / 2) * r), y = (c - a) * r;
+  return Math.hypot(x, y) * 6371;
+};
+const fmt = (d: number) => (d < 1 ? `約 ${Math.max(50, Math.round((d * 1000) / 50) * 50)} 公尺` : `約 ${d.toFixed(1)} 公里`);
+
+function nearest(list: Pt[], maxKm: number, n: number, key: (p: Pt) => string = (p) => p.name) {
+  if (!geo) return [];
+  const seen = new Set<string>();
+  return list
+    .map((p) => ({ p, d: km(geo, p.geo) }))
+    .filter((x) => x.d <= maxKm)
+    .sort((a, b) => a.d - b.d)
+    .filter(({ p }) => (seen.has(key(p)) ? false : (seen.add(key(p)), true)))
+    .slice(0, n);
+}
+
+const st = stations as Pt[], sc = schools as Pt[];
+const groups = [
+  { title: '火車／地鐵站', items: nearest(st.filter((s) => s.k === 'train'), 3, 2).map(({ p, d }) => [/station/i.test(p.name) ? p.name : `${p.name} Station`, fmt(d)]) },
+  { title: '電車／輕軌站', items: nearest(st.filter((s) => s.k === 'tram'), 1.5, 2).map(({ p, d }) => [p.name, fmt(d)]) },
+  { title: '渡輪碼頭', items: nearest(st.filter((s) => s.k === 'ferry'), 1.5, 2).map(({ p, d }) => [p.name, fmt(d)]) },
+  // 大學：每所大學只列最近的校區，並附英文校區名，避免把城市辦公室誤當主校區
+  { title: '大學', items: nearest(sc.filter((s) => s.t === 'u'), 6, 4, (p) => p.zh || p.name).map(({ p, d }) => [p.zh ? `${p.zh}（${p.name}）` : p.name, fmt(d)]) },
+  { title: '中學', items: nearest(sc.filter((s) => s.t === 'h'), 3, 3).map(({ p, d }) => [p.name, fmt(d)]) },
+].filter((g) => g.items.length);
+---
+{groups.length > 0 && (
+  <div class="pj-nearby">
+    <h2 class="gallery-title">周邊交通與學校 <span>地圖直線距離</span></h2>
+    <div class="pj-cols">
+      {groups.map((g) => (
+        <div>
+          <h3 class="pj-sub">{g.title}</h3>
+          <ul class="pj-list pj-dist">{g.items.map(([n, d]) => <li><span>{n}</span><b>{d}</b></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <p class="pj-note">距離為地圖上的直線距離（資料來源：OpenStreetMap），實際步行或車程較長；中學僅列鄰近學校，學區（catchment）請以各州教育部查詢為準。</p>
+  </div>
+)}

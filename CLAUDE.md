@@ -40,6 +40,7 @@
 - `src/scripts/ui.ts`：`$`、`$$`、`toast` 小工具
 - `src/data/market.ts`：印花稅級距、利率、匯率（手動維護）；房價中位數與漲跌讀 `market.generated.json`（自動）；首頁城市區塊只顯示有數據的城市（黃金海岸沒有月更數據，暫不顯示）
 - `文章/`：房產新聞與指南，一篇一個 .md；只有「狀態：已核准」且發布日期已到才會上正式站，`npm run dev` 會連草稿顯示。舊站 mejia.au 的 47 篇文章已搬過來（圖片在 `文章/圖片/`，舊網址的 301 轉址在 `public/_redirects`）
+- `src/data/project-details/<slug>.json`：建案頁結構化區塊（規格總覽、房型與面積 sqm、社區設施、室內配備、地段與生活機能、資料來源），依開發商樓書／房型圖整理，有檔案的建案才顯示（`ProjectDetails.astro`）。所有建案另由 `ProjectNearby.astro` 自動算出最近車站與學校的直線距離（車站 `src/data/stations.json`，`python3 scripts/stations/build_stations.py` 更新）
 - `src/data/team.ts`：顧問資料；有 `profile` 才產生 `/team/<slug>/` 個人頁
 - `src/scripts/share.ts`＋`src/components/ShareButton.astro`：建案一鍵分享（手機叫出系統分享選單，電腦複製連結；原本的「加入最愛」與 /favorites/ 已移除，舊網址 301 到 /projects/）
 - `public/img/`：圖片
@@ -55,7 +56,7 @@
 - 圓角 `--radius: 14px`，按鈕全圓角（`.btn-primary` / `.btn-line` / `.btn-ghost`）
 - 深色區塊（`.process`、`.contact`、`.stats`）與沙色區塊（`.cities`、`.news`）交錯，避免連續兩個同色區塊
 - 捲動淡入加 `.rv`；每個版面都要有手機版（斷點 1024px、760px）
-- 文案用繁體中文、台灣用語，全形標點
+- 文案用繁體中文、台灣用語，全形標點；品牌名稱「澳洲美家 Mejia」（頁面標題結尾「｜澳洲美家 Mejia」）
 
 ## 建案資料來源（Notion）
 - Notion「澳洲房地產建案資料庫」：https://app.notion.com/p/13280ab9d400417ba12125a3d9c2d0d7

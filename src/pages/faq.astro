@@ -11,7 +11,7 @@ const jsonLd = {
   mainEntity: faqs.flatMap((g) => g.items).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 ---
-<BaseLayout title="常見問題｜海外買家在澳洲買房｜Mejia 美家" description="台灣人在澳洲買房的常見問題：FIRB、頭期款、印花稅、貸款與交屋後管理。">
+<BaseLayout title="常見問題｜海外買家在澳洲買房｜澳洲美家 Mejia" description="台灣人在澳洲買房的常見問題：FIRB、頭期款、印花稅、貸款與交屋後管理。">
   <PageHead title="常見問題" eyebrow="FAQ" lead="台灣買家最常問的問題，整理在這裡。找不到答案，直接問顧問最快。" draft={faqDraft ? '內容為初稿，上線前請顧問與律師確認' : undefined} />
 
   <section>

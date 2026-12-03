@@ -21,7 +21,7 @@ const dutyRows = m
   ? ([['公寓中位價', m.unit], ['獨棟中位價', m.house]] as const).map(([label, v]) => ({ label, v, ...foreignDuty(city.id, v) }))
   : [];
 ---
-<BaseLayout title={`${city.zh}房產｜${city.en}｜Mejia 美家`} description={`${city.zh}（${city.en}）${city.intro}房價中位數、海外買家稅費初算與上架中的新建案。`}>
+<BaseLayout title={`${city.zh}房產｜${city.en}｜澳洲美家 Mejia`} description={`${city.zh}（${city.en}）${city.intro}房價中位數、海外買家稅費初算與上架中的新建案。`}>
   <PageHead title={city.zh} eyebrow={`${city.en} · ${stateOf[city.id]}`} lead={city.intro} crumbs={[{ label: '城市導覽', href: '/#cities' }]} />
 
   <section>

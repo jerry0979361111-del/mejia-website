@@ -371,6 +371,30 @@ footer{background:#1F3D5C;color:rgba(255,255,255,.6);padding:64px 0 28px;font-si
 .pmap-pin:hover span{background:var(--teal-deep)}
 /* 建案內頁位置地圖 */
 .pj-map{margin-top:40px}
+/* 建案頁結構化區塊 */
+.pj-grid>*{min-width:0}
+.pj-detail,.pj-nearby{margin-top:40px}
+.pj-detail .gallery-title{margin-top:34px}
+.pj-detail .gallery-title:first-child{margin-top:0}
+.pj-specs{margin-top:0}
+.pj-specs div{grid-template-columns:110px 1fr}
+.pj-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.pj-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:480px}
+.pj-table th{background:var(--sand);color:var(--ink);font-weight:500;text-align:left;padding:12px 14px;white-space:nowrap}
+.pj-table td{padding:12px 14px;border-top:1px solid var(--line);color:var(--text)}
+.pj-table td:first-child{color:var(--ink);font-weight:500;white-space:nowrap}
+.pj-note{margin-top:10px;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.pj-note a{color:var(--teal-deep)}
+.pj-src{margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+.pj-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 28px}
+.pj-cols .gallery-title{margin-top:34px}
+.pj-sub{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--ink);margin:18px 0 8px}
+.pj-list{list-style:none;padding:0;margin:0}
+.pj-list li{position:relative;padding:7px 0 7px 16px;font-size:14.5px;line-height:1.7;border-bottom:1px dashed var(--line)}
+.pj-list li::before{content:"";position:absolute;left:2px;top:16px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.pj-dist li{display:flex;justify-content:space-between;gap:12px}
+.pj-dist li b{flex:none;font-weight:500;color:var(--gold-text)}
+@media (max-width:760px){.pj-cols{grid-template-columns:1fr}.pj-specs div{grid-template-columns:90px 1fr}}
 .pj-map .pmap-map{height:420px;border-radius:var(--radius);overflow:hidden}
 .pj-map-failed::after{content:"地圖暫時無法載入，請重新整理頁面。"}
 .pj-pin-here span{width:36px;height:36px;background:var(--ink);border:3px solid var(--gold)}

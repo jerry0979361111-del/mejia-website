@@ -36,11 +36,11 @@ const jsonLd = {
   articleSection: d.分類,
   author: author
     ? { '@type': 'Person', name: author.name, jobTitle: author.profile!.title, url: new URL(teamUrl(author), Astro.site).toString(), worksFor: { '@type': 'Organization', name: site.name } }
-    : { '@type': 'Organization', name: 'Mejia 美家編輯部', url: Astro.site?.toString() },
+    : { '@type': 'Organization', name: '澳洲美家編輯部', url: Astro.site?.toString() },
   publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: new URL('/img/logo.webp', Astro.site).toString() } },
 };
 ---
-<BaseLayout title={`${d.標題}｜Mejia 美家`} description={d.摘要} image={insightCover(post)}>
+<BaseLayout title={`${d.標題}｜澳洲美家 Mejia`} description={d.摘要} image={insightCover(post)}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <article>
     <section class="post-head">
@@ -58,7 +58,7 @@ const jsonLd = {
         <div class="post-meta">
           <time datetime={d.發布日期.toISOString()}>{fmtDate(d.發布日期)}</time>
           {d.更新日期 && <span>更新於 <time datetime={d.更新日期.toISOString()}>{fmtDate(d.更新日期)}</time></span>}
-          {author ? <a href={teamUrl(author)}>作者：{author.name}｜{author.profile!.title}</a> : <span>Mejia 美家編輯部</span>}
+          {author ? <a href={teamUrl(author)}>作者：{author.name}｜{author.profile!.title}</a> : <span>澳洲美家編輯部</span>}
         </div>
       </div>
     </section>

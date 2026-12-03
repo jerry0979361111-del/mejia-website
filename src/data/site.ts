@@ -1,6 +1,6 @@
 // 全站共用的公司資訊。電話、地址、社群連結改這裡即可。
 export const site = {
-  name: 'Mejia 美家',
+  name: '澳洲美家 Mejia',
   tagline: '實現你的澳洲夢想家',
   // 已正式上線（2026-11-18），允許搜尋引擎收錄
   noindex: false,

@@ -8,7 +8,7 @@ import { services } from '../data/content';
 interface Props { kind: keyof typeof services }
 const s = services[Astro.props.kind];
 ---
-<BaseLayout title={`${s.title}｜Mejia 美家`} description={s.lead}>
+<BaseLayout title={`${s.title}｜澳洲美家 Mejia`} description={s.lead}>
   <PageHead title={s.title} eyebrow={s.eyebrow} lead={s.lead} crumbs={[{ label: '服務', href: '/about/' }]} draft="服務內容為初稿，上線前請確認實際服務範圍與收費" />
 
   <section>
