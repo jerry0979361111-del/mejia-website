@@ -2,7 +2,7 @@
 標題: "The Queensbridge Building正式封頂，澳洲回流置業新里程碑"
 狀態: 已核准
 分類: 建案動態
-摘要: "開發商Time & Place與合作夥伴MaxCap Group及Hickory今日正式宣布，位於南岸90 Queensbridge Street的The Queensbridge Building已成功封頂。這座高…"
+摘要: "& Place與合作夥伴MaxCap Group及Hickory今日正式宣布，位於南岸90 Queensbridge Street的The Queensbridge Building已成功封頂。"
 發布日期: 2025-06-09
 封面照: updates-the-queensbridge-building.jpg
 審稿意見: "由舊站 mejia.au 搬移（原網址 https://www.mejia.au/updates-the-queensbridge-building/）"

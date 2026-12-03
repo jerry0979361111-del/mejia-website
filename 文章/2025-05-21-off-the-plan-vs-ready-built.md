@@ -2,7 +2,7 @@
 標題: "期房和現房比較：海外投資者澳洲樓盤投資攻略"
 狀態: 已核准
 分類: 買家指南
-摘要: "在澳洲樓盤投資市場中，海外投資者經常面臨一個關鍵選擇：投資期房（預售樓花，即”off the plan”）還是現房（Ready Built或Completed Homes）？期房和現房比較顯示，這兩種選擇各有其獨特的…"
+摘要: "在澳洲樓盤投資市場中，海外投資者經常面臨一個關鍵選擇：投資期房（預售樓花，即”off the plan”）還是現房（Ready Built或Completed Homes）？"
 發布日期: 2025-05-21
 封面照: off-the-plan-vs-ready-built.jpg
 審稿意見: "由舊站 mejia.au 搬移（原網址 https://www.mejia.au/off-the-plan-vs-ready-built/）"

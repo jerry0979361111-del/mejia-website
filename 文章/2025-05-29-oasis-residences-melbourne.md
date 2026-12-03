@@ -1,8 +1,8 @@
 ---
-標題: "OASIS Residences Melbourne完工交付 墨爾本南區豪宅新標竿"
+標題: "OASIS Residences 完工交付：墨爾本南區豪宅新標竿"
 狀態: 已核准
 分類: 建案動態
-摘要: "位於墨爾本市中心南區的頂級住宅開發項目OASIS Residences Melbourne日前宣布正式完工，這座總投資額達2.8億澳元的19層奢華公寓大樓，憑藉其卓越的建築設計和優越的地理位置，獲得本地及海外房產投資…"
+摘要: "Melbourne日前宣布正式完工，這座總投資額達2.8億澳元的19層奢華公寓大樓，憑藉其卓越的建築設計和優越的地理位置，獲得本地及海外房產投資者的高度認可，成交率達到驚人的80%。"
 發布日期: 2025-05-29
 封面照: oasis-residences-melbourne.jpg
 審稿意見: "由舊站 mejia.au 搬移（原網址 https://www.mejia.au/oasis-residences-melbourne/）"

@@ -7,8 +7,8 @@
 /australia-property-weekly-2026-08-10-to-08-17 /insights/australia-property-weekly-2026-08-10-to-08-17/ 301
 /australia-property-weekly-2026-08-08-to-08-15-2/ /insights/australia-property-weekly-2026-08-08-to-08-15-2/ 301
 /australia-property-weekly-2026-08-08-to-08-15-2 /insights/australia-property-weekly-2026-08-08-to-08-15-2/ 301
-/australia-property-weekly-2026-08-08-to-08-15/ /insights/australia-property-weekly-2026-08-08-to-08-15/ 301
-/australia-property-weekly-2026-08-08-to-08-15 /insights/australia-property-weekly-2026-08-08-to-08-15/ 301
+/australia-property-weekly-2026-08-08-to-08-15/ /insights/australia-property-weekly-2026-08-08-to-08-15-2/ 301
+/australia-property-weekly-2026-08-08-to-08-15 /insights/australia-property-weekly-2026-08-08-to-08-15-2/ 301
 /melbourne-buy-property-when-cheap/ /insights/melbourne-buy-property-when-cheap/ 301
 /melbourne-buy-property-when-cheap /insights/melbourne-buy-property-when-cheap/ 301
 /%e9%9b%aa%e6%a2%a8%e5%85%a7%e8%a5%bf%e5%8d%80%e5%ad%b8%e5%8d%80%e6%88%bf200%e8%90%ac%e4%bb%a5%e4%b8%8b%e5%ae%8c%e6%95%b4%e8%b3%bc%e5%b1%8b%e6%8c%87%e5%8d%97/ /insights/sydney-inner-west-school-district-guide/ 301
@@ -754,3 +754,7 @@
 /properties-sitemap.xml /sitemap-index.xml 301
 /docs-sitemap.xml /sitemap-index.xml 301
 /category-sitemap.xml /sitemap-index.xml 301
+
+# 2026-12 月報：重複週報（利率資訊有誤）合併到 -2 那篇
+/insights/australia-property-weekly-2026-08-08-to-08-15/ /insights/australia-property-weekly-2026-08-08-to-08-15-2/ 301
+/insights/australia-property-weekly-2026-08-08-to-08-15 /insights/australia-property-weekly-2026-08-08-to-08-15-2/ 301

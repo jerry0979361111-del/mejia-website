@@ -35,7 +35,7 @@ const PTYPE: [Doc['ptype'], RegExp][] = [
 ];
 const STAGE: [Doc['stage'], RegExp][] = [
   ['pre', /預售|预售|期房|樓花|楼花|off.?the.?plan/],
-  ['now', /現房|现房|準現房|成屋|即可入住|ready/],
+  ['now', /現房|现房|準現房|成屋|即可入住|已完工|近期完工|完工|ready/],
 ];
 
 // 全形轉半形、轉小寫
@@ -44,9 +44,9 @@ export function norm(s: string): string {
 }
 
 // 問句裡常見、對搜尋沒有幫助的字
-const STOP = /(請問|想問|想要|我想|我要|可以|有沒有|有哪些|哪些|哪裡|什麼|怎麼|如何|多少|一下|推薦|介紹|幫我|你們|請|嗎|呢|吧|的|了|是|在|有|和|跟|與|及|或|我|你|嗎|？|\?|，|,|。|！|!|、)/g;
+const STOP = /(請問|想問|想要|我想|我要|找|方案|物件|建案|房子|案子|選擇|個|可以|有沒有|有哪些|哪些|哪裡|什麼|怎麼|如何|多少|一下|推薦|介紹|幫我|你們|請|嗎|呢|吧|的|了|是|在|有|和|跟|與|及|或|我|你|嗎|？|\?|，|,|。|！|!|、)/g;
 
-export type Query = { words: string[]; grams: string[]; city?: string; ptype?: Doc['ptype']; stage?: Doc['stage']; min?: number; max?: number };
+export type Query = { words: string[]; grams: string[]; city?: string; ptype?: Doc['ptype']; stage?: Doc['stage']; min?: number; max?: number; beds?: number };
 
 export function parseQuery(raw: string): Query {
   let s = norm(raw);
@@ -54,6 +54,11 @@ export function parseQuery(raw: string): Query {
   for (const [id, re] of CITY) if (re.test(s)) { q.city = id; s = s.replace(re, ' '); break; }
   for (const [id, re] of PTYPE) if (re.test(s)) { q.ptype = id; s = s.replace(re, ' '); break; }
   for (const [id, re] of STAGE) if (re.test(s)) { q.stage = id; s = s.replace(re, ' '); break; }
+
+  // 房數：二房、兩房、2 房、2房；studio／套房算 0 房
+  const bed = s.match(/([0-9一二兩两三四五])\s*(?:房|bed(?:room)?s?|br)(?![價价租])/);
+  if (bed) { q.beds = '0123456789'.includes(bed[1]) ? +bed[1] : { 一: 1, 二: 2, 兩: 2, 两: 2, 三: 3, 四: 4, 五: 5 }[bed[1]]; s = s.replace(bed[0], ' '); }
+  else if (/studio|套房|開放式/.test(s)) { q.beds = 0; s = s.replace(/studio|套房|開放式/, ' '); }
 
   // 價格：80 萬以下、100-150 萬、預算 80 萬、800k、$800,000（單位一律換成澳幣萬元）
   const toWan = (n: string, unit: string) => {
@@ -100,7 +105,7 @@ function prepare(docs: Doc[]): Prepared[] {
 }
 
 export function hasFilters(q: Query) {
-  return !!(q.city || q.ptype || q.stage || q.min !== undefined || q.max !== undefined);
+  return !!(q.city || q.ptype || q.stage || q.min !== undefined || q.max !== undefined || q.beds !== undefined);
 }
 
 export function search(docs: Doc[], raw: string, limit = 8): Doc[] {
@@ -117,6 +122,11 @@ export function search(docs: Doc[], raw: string, limit = 8): Doc[] {
       if ((q.min !== undefined || q.max !== undefined) && d.priceNum === undefined) return;
       if (q.min !== undefined && d.priceNum! < q.min) return;
       if (q.max !== undefined && d.priceNum! > q.max) return;
+      // 房數：起價有寫房型（例如「2 房 A$95 萬起」「2、3 房」「Studio」）才比對；沒寫房型的建案保留
+      if (q.beds !== undefined && d.price && /房|studio/i.test(d.price)) {
+        const has = q.beds === 0 ? /studio/i.test(d.price) : new RegExp(`(^|[^0-9])${q.beds}(\\s*房|、)`).test(d.price) || new RegExp(`、\\s*${q.beds}\\s*房`).test(d.price);
+        if (!has) return;
+      }
     }
     let s = 0;
     for (const t of terms) {
@@ -128,10 +138,13 @@ export function search(docs: Doc[], raw: string, limit = 8): Doc[] {
     if (terms.length) {
       const whole = norm(raw).trim();
       if (whole.length >= 2 && d._t.includes(whole)) s += 10;
-      if (s === 0) return;
+      // 有條件（城市、房數…）時，符合條件的建案即使關鍵字沒命中也列出
+      if (s === 0 && !(filtered && d.type === 'project')) return;
     } else if (!filtered || d.type !== 'project') return;
     else s = 1; // 只有條件（例如「布里斯本 公寓」）：列出符合的建案，維持原本的新舊順序
     if (filtered && d.type === 'project') s += 4;
+    // 起價有寫到符合的房數，排在只寫起價的建案前面
+    if (q.beds !== undefined && d.type === 'project' && d.price && /房|studio/i.test(d.price)) s += 3;
     out.push({ d, s, i });
   });
   out.sort((a, b) => b.s - a.s || a.i - b.i);

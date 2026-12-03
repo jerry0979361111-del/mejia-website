@@ -2,7 +2,7 @@
 標題: "為何現在是買家投資布里斯本房地產的黃金時期？"
 狀態: 草稿
 分類: 買家指南
-摘要: "在全球經濟波動的背景下，布里斯本房地產市場以其穩健性和增值潛力脫穎而出。Spring Hill區域的年均增長率達4.3%，遠高於其他區域。根據最新市場數據，布里斯本2024-2025年預計將有9%到14%的房價增長…"
+摘要: "在全球經濟波動的背景下，布里斯本房地產市場以其穩健性和增值潛力脫穎而出。Spring Hill區域的年均增長率達4.3%，遠高於其他區域。"
 發布日期: 2025-03-12
 封面照: one-hundred-leichhardt-brisbane-investment-opportunity.jpg
 審稿意見: "由舊站 mejia.au 搬移（原網址 https://www.mejia.au/one-hundred-leichhardt-brisbane-investment-opportunity/）。內容主打 100 Leichhardt（Notion 勾選禁止公開），先不上架"
