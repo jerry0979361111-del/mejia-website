@@ -18,9 +18,19 @@ const costs = [
   ['貸款相關費用', '銀行手續費、估價費等，依貸款機構而定。'],
   ['持有成本', '地方政府費（Council rates）、水費、管委會費（公寓）、土地稅與保險。'],
 ];
+
+// 投資房可申報扣除項目（依 ATO Rental expenses 整理；初稿，上線前請會計師確認）
+const deductions: [string, string, string][] = [
+  ['貸款利息', 'Interest on loans', '買出租房的貸款利息可以當年度扣除，是金額最大的一項。若貸款同時用在自住或其他用途，只能扣除出租房那部分的利息。'],
+  ['租賃仲介費', 'Property agent fees', '付給仲介的管理費、佣金，包括代收租金、例行驗屋與招租管理的費用，都可以當年度扣除。'],
+  ['折舊表', 'Depreciation schedule', '請估價師（Quantity Surveyor）製作折舊表，分兩部分申報：<strong>建築物本體</strong>（Capital works，一般每年 2.5%、分 40 年）與<strong>室內設備</strong>（如家電、地毯、窗簾，依使用年限逐年扣除）。新建案的設備可以完整申報，購買中古屋時前屋主已使用過的設備則不能扣除折舊。製作折舊表的費用本身也可以扣除。'],
+  ['借貸費用', 'Borrowing expenses', '申辦貸款的開辦費、貸款代辦（Mortgage broker）費、銀行估價費、房貸抵押登記費等。總額超過 A$100 時，要分 5 年或在貸款期間（取較短者）攤提扣除。'],
+  ['持有成本費用', 'Running costs', '地方政府費（Council rates）、水費、管委會費（Body corporate）、土地稅、房屋保險、清潔、園藝與維修費用，都可以當年度扣除。改良或擴建屬於資本支出，要列入折舊，不能當年扣除。'],
+  ['網站廣告費〔物件上架〕', 'Advertising for tenants', '為了招租在房產網站刊登物件的廣告費可以當年度扣除。注意：出售房子的廣告費不能扣除，而是計入出售成本。'],
+];
 ---
 <BaseLayout title="澳洲購房流程｜FIRB 與交易成本｜澳洲美家 Mejia" description="海外買家在澳洲買新建案的八個步驟、FIRB 申請、印花稅與交易成本說明。">
-  <PageHead title="購房流程" eyebrow="How It Works" lead="從簽意向書到拿到鑰匙，海外買家在澳洲買新建案的完整流程、FIRB 申請與要準備的費用。" draft="FIRB 與費用說明為初稿，上線前請律師確認" />
+  <PageHead title="購房流程" eyebrow="How It Works" lead="從簽意向書到拿到鑰匙，海外買家在澳洲買新建案的完整流程、FIRB 申請與要準備的費用。" draft="FIRB、費用與節稅說明為初稿，上線前請律師與會計師確認" />
 
   <Process />
 
@@ -45,6 +55,17 @@ const costs = [
           <tbody>{costs.map(([k, v]) => <tr><td><strong>{k}</strong></td><td>{v}</td></tr>)}</tbody>
         </table>
         <p>想知道某個價格大概要付多少印花稅？用<a href="/calculator/#cost">試算工具</a>選城市、輸入房價就能初算。</p>
+
+        <h2 id="tax">澳洲投資房節稅｜可申報扣除項目</h2>
+        <p>房子出租後，租金收入要申報澳洲所得稅；海外屋主同樣要在澳洲報稅。依澳洲稅務局（ATO）規定，以下費用可以從租金收入中扣除，但只限房子<strong>出租中或真正開放招租</strong>的期間。</p>
+        {deductions.map(([k, en, v], i) => (
+          <>
+            <h3>3-{i + 1}. {k} <span class="tax-en">{en}</span></h3>
+            <p set:html={v} />
+          </>
+        ))}
+        <p><strong>不能扣除的項目</strong>：買房的房價、過戶印花稅、買賣律師費、賣房時的廣告與仲介佣金都不能當年扣除，而是計入房產成本，日後出售時計算資本利得稅（CGT）。</p>
+        <p class="tax-note">以上依 ATO〈<a href="https://www.ato.gov.au/forms-and-instructions/rental-properties-2025/rental-expenses" target="_blank" rel="noopener">Rental expenses</a>〉整理，僅供一般參考；實際申報請與澳洲註冊稅務代理（Tax agent）或會計師確認。</p>
       </div>
       <div style="margin-top:36px" class="rv"><a href="/faq/" class="btn btn-line">看常見問題 <span class="arrow">→</span></a></div>
     </div>
