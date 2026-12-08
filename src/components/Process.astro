@@ -1,7 +1,42 @@
 ---
 // 購房步驟（可點選，步驟數依 content.ts 的 steps 自動調整）。首頁與之後的 /process/ 頁共用。
 import { steps } from '../data/content';
+// variant="list"（/process/ 頁）：電腦版左右兩欄、點選展開說明；手機版 1–8 由上到下全部展開
+interface Props { variant?: 'list' }
+const { variant } = Astro.props;
+const half = Math.ceil(steps.length / 2);
+const cols = [
+  { tag: '階段一', name: '簽約與申請', items: steps.slice(0, half), start: 0 },
+  { tag: '階段二', name: '付款與交屋', items: steps.slice(half), start: half },
+];
+const no = (i: number) => String(i + 1).padStart(2, '0');
+const zh = '零一二三四五六七八九十'[steps.length];
 ---
+{variant === 'list' ? (
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="eyebrow">How It Works</div><h2>澳洲購房{zh}步驟</h2><p class="lead">從簽意向書到交屋，每一步要做什麼。</p></div>
+    </div>
+    <div class="flow rv">
+      {cols.map((c) => (
+        <div class="flow-col">
+          <div class="flow-phase"><span>{c.tag}</span><b>{c.name}</b><em>{no(c.start)}–{no(c.start + c.items.length - 1)}</em></div>
+          {c.items.map((s, k) => (
+            <div class:list={['flow-step', { on: k === 0 }]}>
+              <div class="flow-no">/{no(c.start + k)}</div>
+              <div class="flow-card" role="button" tabindex="0" aria-expanded={k === 0 ? 'true' : 'false'}>
+                <h3>{s.no}</h3><p class="flow-sub">{s.sub}</p>
+                <p class="flow-body">{s.body}{s.link && <> <a href={s.link}>前往試算 →</a></>}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+) : (
 <section class="process" id="process">
   <div class="wrap">
     <div class="sec-head rv">
@@ -20,9 +55,20 @@ import { steps } from '../data/content';
     </div>
   </div>
 </section>
+)}
 
 <script define:vars={{ steps }}>
+  document.querySelectorAll('.flow-col').forEach((col) => {
+    const items = [...col.querySelectorAll('.flow-step')];
+    items.forEach((it) => {
+      const card = it.querySelector('.flow-card');
+      const open = () => items.forEach((x) => { x.classList.toggle('on', x === it); x.querySelector('.flow-card').setAttribute('aria-expanded', String(x === it)); });
+      card.addEventListener('click', (e) => { if (!e.target.closest('a')) open(); });
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+  });
   const sd = document.getElementById('sd');
+  if (sd) {
   const all = [...document.querySelectorAll('#steps .step')];
   const setStep = (i) => {
     all.forEach((s, k) => s.classList.toggle('on', k === i));
@@ -34,4 +80,5 @@ import { steps } from '../data/content';
     s.addEventListener('click', () => setStep(+s.dataset.i));
     s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setStep(+s.dataset.i); } });
   });
+  }
 </script>

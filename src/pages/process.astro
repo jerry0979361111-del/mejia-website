@@ -4,7 +4,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import Process from '../components/Process.astro';
 import ContactSection from '../components/ContactSection.astro';
-import { steps } from '../data/content';
 import { duty, stateOf } from '../data/market';
 import { cities } from '../data/cities';
 
@@ -32,15 +31,12 @@ const deductions: [string, string, string][] = [
 <BaseLayout title="澳洲購房流程｜FIRB 與交易成本｜澳洲美家 Mejia" description="海外買家在澳洲買新建案的八個步驟、FIRB 申請、印花稅與交易成本說明。">
   <PageHead title="購房流程" eyebrow="How It Works" lead="從簽意向書到拿到鑰匙，海外買家在澳洲買新建案的完整流程、FIRB 申請與要準備的費用。" draft="FIRB、費用與節稅說明為初稿，上線前請律師與會計師確認" />
 
-  <Process />
+  <Process variant="list" />
 
   <section>
     <div class="wrap" style="max-width:880px">
       <div class="prose rv">
-        <h2>每一步要做什麼</h2>
-        <ol>{steps.map((s) => <li><strong>{s.title}</strong>：{s.body}</li>)}</ol>
-
-        <h2>FIRB 是什麼？</h2>
+        <h2 style="margin-top:0">FIRB 是什麼？</h2>
         <p>FIRB（Foreign Investment Review Board，澳洲外國投資審查委員會）負責審核海外人士在澳洲的投資。非澳洲公民或永久居民購買住宅前，須先取得 FIRB 許可。</p>
         <ul>
           <li><strong>可以買</strong>：新建成屋、預售屋（美家主推的建案都屬於這一類）。</li>
