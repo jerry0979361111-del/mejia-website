@@ -647,31 +647,27 @@ a.member{display:block}
 @media (max-width:760px){.svc-grid{grid-template-columns:1fr}.city-stats-lg{padding:22px}.prose table{display:block;overflow-x:auto}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
-/* 購房流程頁：八步驟左右兩欄（電腦版點選展開，手機版全部展開） */
-.flow{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;margin-top:20px;align-items:start}
-.flow-phase{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
-.flow-phase span{font-size:15px;letter-spacing:.12em;color:var(--gold)}
-.flow-phase b{font-family:var(--serif);font-size:clamp(21px,2.2vw,26px);color:#fff}
-.flow-phase em{font-style:normal;font-family:var(--latin);font-size:16px;color:rgba(255,255,255,.5)}
+/* 購房流程頁：八步驟左右兩欄（全部藍底白字；電腦版點選展開，手機版全部展開） */
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:20px;align-items:start}
 .flow-step{display:grid;grid-template-columns:52px 1fr;gap:12px;margin-bottom:12px}
-.flow-no{border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.06);font-family:var(--latin);font-size:13.5px;color:rgba(255,255,255,.75);text-align:center;padding-top:20px;transition:.3s}
-.flow-card{border:1px solid rgba(255,255,255,.18);border-radius:24px;background:rgba(255,255,255,.06);padding:20px 26px;cursor:pointer;transition:.3s}
-.flow-card:hover{background:rgba(255,255,255,.1)}
+.flow-no{border:1px solid rgba(255,255,255,.25);border-radius:999px;font-family:var(--latin);font-size:13.5px;color:rgba(255,255,255,.75);text-align:center;padding-top:22px;transition:.3s}
+.flow-card{position:relative;border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:20px 56px 20px 26px;cursor:pointer;transition:.3s}
+.flow-card::after{content:"+";position:absolute;right:24px;top:20px;font-family:var(--latin);font-size:24px;line-height:1;color:rgba(255,255,255,.6);transition:.3s}
+.flow-card:hover{border-color:rgba(255,255,255,.45)}
 .flow-card h3{font-family:var(--serif);font-size:clamp(19px,1.8vw,22px);color:#fff;line-height:1.5}
 .flow-sub{font-family:var(--latin);font-size:14px;color:rgba(255,255,255,.6);margin-top:2px}
-.flow-body{display:none;font-size:15px;line-height:1.9;color:var(--text);margin-top:12px}
-.flow-body a{color:var(--teal);border-bottom:1px solid currentColor;white-space:nowrap}
-.flow-step.on .flow-no{background:#fff;color:var(--ink);border-color:#fff}
-.flow-step.on .flow-card{background:#fff;border-color:#fff;cursor:default}
-.flow-step.on .flow-card h3{color:var(--ink)}
-.flow-step.on .flow-sub{color:var(--muted)}
+.flow-body{display:none;font-size:15px;line-height:1.9;color:rgba(255,255,255,.85);margin-top:12px}
+.flow-body a{color:#F3E6C4;border-bottom:1px solid currentColor;white-space:nowrap}
+.flow-step.on .flow-no{color:#fff;border-color:rgba(255,255,255,.6)}
+.flow-step.on .flow-card{border-color:rgba(255,255,255,.45);cursor:default}
+.flow-step.on .flow-card::after{content:"−"}
 .flow-step.on .flow-body{display:block}
 @media (max-width:760px){
-  .flow{grid-template-columns:1fr;gap:20px}
+  .flow{grid-template-columns:1fr}
   .flow-step{grid-template-columns:44px 1fr;gap:10px}
-  .flow-no,.flow-step.on .flow-no{background:#fff;color:var(--ink);border-color:#fff;padding-top:18px;font-size:12.5px}
-  .flow-card,.flow-step.on .flow-card{background:#fff;border-color:#fff;cursor:default;padding:18px 20px;border-radius:20px}
-  .flow-card h3{color:var(--ink);font-size:19px}
-  .flow-sub{color:var(--muted)}
+  .flow-no{padding-top:20px;font-size:12.5px;color:#fff}
+  .flow-card,.flow-step.on .flow-card{cursor:default;padding:18px 20px;border-radius:20px;border-color:rgba(255,255,255,.25)}
+  .flow-card::after{display:none}
+  .flow-card h3{font-size:19px}
   .flow-body{display:block}
 }

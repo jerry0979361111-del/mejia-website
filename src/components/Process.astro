@@ -6,8 +6,8 @@ interface Props { variant?: 'list' }
 const { variant } = Astro.props;
 const half = Math.ceil(steps.length / 2);
 const cols = [
-  { tag: '階段一', name: '簽約與申請', items: steps.slice(0, half), start: 0 },
-  { tag: '階段二', name: '付款與交屋', items: steps.slice(half), start: half },
+  { items: steps.slice(0, half), start: 0 },
+  { items: steps.slice(half), start: half },
 ];
 const no = (i: number) => String(i + 1).padStart(2, '0');
 const zh = '零一二三四五六七八九十'[steps.length];
@@ -21,7 +21,6 @@ const zh = '零一二三四五六七八九十'[steps.length];
     <div class="flow rv">
       {cols.map((c) => (
         <div class="flow-col">
-          <div class="flow-phase"><span>{c.tag}</span><b>{c.name}</b><em>{no(c.start)}–{no(c.start + c.items.length - 1)}</em></div>
           {c.items.map((s, k) => (
             <div class:list={['flow-step', { on: k === 0 }]}>
               <div class="flow-no">/{no(c.start + k)}</div>
