@@ -672,7 +672,7 @@ a.member{display:block}
   .flow-body{display:block}
 }
 
-/* 電腦版（761px 以上）：AI 客服搜尋列放在選單下方，對話框從搜尋列下方展開（與手機版分開） */
+/* 電腦版（761px 以上）：AI 置產顧問搜尋列放在選單下方，對話框從搜尋列下方展開（與手機版分開） */
 .hsearch .hs-d{display:none}
 @media (min-width:761px){
   .fab{display:none}

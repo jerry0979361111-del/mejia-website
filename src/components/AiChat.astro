@@ -51,7 +51,7 @@ import { chatAnswers } from '../data/content';
   // 電腦版：對話框在選單下方展開，輸入框提示改成客服招呼語
   const desktop = matchMedia('(min-width: 761px)');
   const phMobile = input.placeholder;
-  const setPh = () => { input.placeholder = desktop.matches ? '您好，我是澳洲美家AI客服，如果有澳洲買房、相關問題請直接在這邊問我唷' : phMobile; };
+  const setPh = () => { input.placeholder = desktop.matches ? '您好，我是美家的 AI 置產顧問，如果有澳洲買房、相關問題請直接在這邊問我唷' : phMobile; };
   setPh(); desktop.addEventListener('change', setPh);
   function openChat(open = !chat.classList.contains('open')) {
     if (open && desktop.matches) {
