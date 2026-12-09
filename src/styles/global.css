@@ -671,3 +671,21 @@ a.member{display:block}
   .flow-card h3{font-size:19px}
   .flow-body{display:block}
 }
+
+/* 電腦版（761px 以上）：AI 客服搜尋列放在選單下方，對話框從搜尋列下方展開（與手機版分開） */
+.hsearch .hs-d{display:none}
+@media (min-width:761px){
+  .fab{display:none}
+  .hsearch{display:flex;max-width:860px;height:50px;margin:0 auto 12px;padding-left:20px;font-size:15.5px}
+  .hsearch:hover{border-color:var(--teal)}
+  .hsearch .hs-m{display:none}
+  .hsearch .hs-d{display:block}
+  .chat{top:var(--chat-top,140px);bottom:auto;left:0;right:0;margin:0 auto;width:min(860px,calc(100vw - 48px));max-height:calc(100vh - var(--chat-top,140px) - 24px)}
+  .chat.open{animation:drop .22s ease}
+  .chat-head{order:0}
+  .chat-form{order:1;border-top:0;border-bottom:1px solid var(--line)}
+  .chat-res{order:2;max-height:min(420px,50vh)}
+  .quick{order:3;padding-top:12px}
+  .chat-body{order:4}
+  .chat-note{order:5}
+}

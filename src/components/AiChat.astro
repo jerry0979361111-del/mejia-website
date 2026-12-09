@@ -48,7 +48,16 @@ import { chatAnswers } from '../data/content';
   let index: Promise<Doc[]> | null = null;
   const loadIndex = () => (index ??= fetch('/search-index.json').then((r) => (r.ok ? r.json() : [])).catch(() => []));
 
+  // 電腦版：對話框在選單下方展開，輸入框提示改成客服招呼語
+  const desktop = matchMedia('(min-width: 761px)');
+  const phMobile = input.placeholder;
+  const setPh = () => { input.placeholder = desktop.matches ? '您好，我是澳洲美家AI客服，如果有澳洲買房、相關問題請直接在這邊問我唷' : phMobile; };
+  setPh(); desktop.addEventListener('change', setPh);
   function openChat(open = !chat.classList.contains('open')) {
+    if (open && desktop.matches) {
+      const hdr = document.getElementById('hdr');
+      chat.style.setProperty('--chat-top', `${Math.round((hdr?.getBoundingClientRect().bottom ?? 120) + 8)}px`);
+    }
     chat.classList.toggle('open', open);
     fab.setAttribute('aria-expanded', String(open));
     fab.querySelector('span')!.textContent = open ? '收起對話' : '搜尋・問 AI 顧問';
