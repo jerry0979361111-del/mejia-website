@@ -44,3 +44,9 @@ export function featuredLayout(): { project: Project; wide: boolean }[] {
   }
   return featured.map((project) => ({ project, wide: false }));
 }
+
+// 首頁「熱銷房產物件」城市分頁：先放該城市的首頁精選，不足 6 個再補最新上架的建案（projects 已依 Notion 建立日期新→舊排序）
+export function cityPicks(city: Project['city'], n = 6): Project[] {
+  const inCity = projects.filter((p) => p.city === city);
+  return [...inCity.filter((p) => p.featured), ...inCity.filter((p) => !p.featured)].slice(0, n);
+}

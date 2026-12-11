@@ -6,7 +6,7 @@ import Calculator from '../components/Calculator.astro';
 import ContactSection from '../components/ContactSection.astro';
 import ProjectMap from '../components/ProjectMap.astro';
 import { cities, projectCities, cityList, cityCountZh } from '../data/cities';
-import { featuredLayout } from '../data/projects';
+import { featuredLayout, cityPicks } from '../data/projects';
 import { medians, medianSource, foreignDuty, wan, marketUpdated, marketSummary } from '../data/market';
 const cityNames = Object.fromEntries(cities.map((c) => [c.id, c.zh]));
 // 「幾座城市，幾種生活」區塊只放有房價數據的城市（黃金海岸目前沒有月更數據，先不顯示）
@@ -69,7 +69,8 @@ const stats: { to: number; plus?: boolean; unit: string; text: string }[] = [
         </div>
       </div>
       <div class="grid-prop" id="grid">
-        {featured.map(({ project, wide }) => <PropertyCard project={project} wide={wide} />)}
+        {featured.map(({ project, wide }) => <PropertyCard project={project} wide={wide} set="all" />)}
+        {projectCities.map((c) => cityPicks(c.id).map((project) => <PropertyCard project={project} set={c.id} hidden />))}
         <div class="empty" id="empty">這個條件目前沒有上架中的精選建案。<br>留下聯絡方式，有新案第一時間通知你。<br><br><a href="#contact" class="more">預約諮詢 <span class="arrow">→</span></a></div>
       </div>
       <div style="text-align:center;margin-top:52px" class="rv"><a href="/projects/" class="btn btn-line">查看全部建案 <span class="arrow">→</span></a></div>
@@ -192,8 +193,9 @@ const stats: { to: number; plus?: boolean; unit: string; text: string }[] = [
   $$('#tabs .tab').forEach((t) => t.addEventListener('click', () => {
     const city = t.dataset.city!;
     let shown = 0;
+    // 「全部」顯示首頁精選；城市分頁顯示該城市精選＋最新上架（cityPicks）
     $$('#grid .card').forEach((c) => {
-      const ok = city === 'all' || c.dataset.city === city;
+      const ok = c.dataset.set === city;
       c.classList.toggle('hide', !ok);
       if (ok) shown++;
     });

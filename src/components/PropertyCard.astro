@@ -5,10 +5,10 @@ import { typeLabel, stageLabel, projectUrl } from '../data/projects';
 import { cityName } from '../data/cities';
 import ShareButton from './ShareButton.astro';
 
-interface Props { project: Project; wide?: boolean }
-const { project: p, wide = false } = Astro.props;
+interface Props { project: Project; wide?: boolean; set?: string; hidden?: boolean }
+const { project: p, wide = false, set, hidden = false } = Astro.props;
 ---
-<article class:list={['card', 'rv', { wide }]} data-city={p.city} data-type={p.type} data-stage={p.stage} data-slug={p.slug}>
+<article class:list={['card', 'rv', { wide, hide: hidden }]} data-set={set} data-city={p.city} data-type={p.type} data-stage={p.stage} data-slug={p.slug}>
   <div class="ph">
     {p.image ? <img src={p.image} alt="" loading="lazy"> : <div class="ph-empty" aria-hidden="true"><span>{p.name}</span></div>}
     <div class="badges"><span class="badge hot">{stageLabel[p.stage]}</span><span class="badge">{typeLabel[p.type]}</span></div>
