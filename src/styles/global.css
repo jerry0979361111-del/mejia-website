@@ -652,11 +652,11 @@ a.member{display:block}
 .flow-step{display:grid;grid-template-columns:52px 1fr;gap:12px;margin-bottom:12px}
 .flow-no{border:1px solid rgba(255,255,255,.25);border-radius:999px;font-family:var(--latin);font-size:13.5px;color:rgba(255,255,255,.75);text-align:center;padding-top:22px;transition:.3s}
 .flow-card{position:relative;border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:20px 56px 20px 26px;cursor:pointer;transition:.3s}
-.flow-card::after{content:"+";position:absolute;right:24px;top:20px;font-family:var(--latin);font-size:24px;line-height:1;color:rgba(255,255,255,.6);transition:.3s}
+.flow-card::after{content:"+";position:absolute;right:24px;top:28px;font-family:var(--latin);font-size:24px;line-height:1;color:rgba(255,255,255,.6);transition:.3s}
 .flow-card:hover{border-color:rgba(255,255,255,.45)}
-.flow-card h3{font-family:var(--serif);font-size:clamp(19px,1.8vw,22px);color:#fff;line-height:1.5}
-.flow-sub{font-family:var(--latin);font-size:14px;color:rgba(255,255,255,.6);margin-top:2px}
-.flow-body{display:none;font-size:15px;line-height:1.9;color:rgba(255,255,255,.85);margin-top:12px}
+.flow-card h3{font-family:var(--serif);font-size:clamp(28px,3.6vw,44px);color:#fff;line-height:1.35}
+.flow-sub{font-family:var(--latin);font-size:16px;color:rgba(255,255,255,.6);margin-top:2px}
+.flow-body{display:none;font-size:clamp(19px,1.8vw,22px);line-height:1.8;color:rgba(255,255,255,.85);margin-top:12px}
 .flow-body a{color:#F3E6C4;border-bottom:1px solid currentColor;white-space:nowrap}
 .flow-step.on .flow-no{color:#fff;border-color:rgba(255,255,255,.6)}
 .flow-step.on .flow-card{border-color:rgba(255,255,255,.45);cursor:default}
@@ -668,7 +668,7 @@ a.member{display:block}
   .flow-no{padding-top:20px;font-size:12.5px;color:#fff}
   .flow-card,.flow-step.on .flow-card{cursor:default;padding:18px 20px;border-radius:20px;border-color:rgba(255,255,255,.25)}
   .flow-card::after{display:none}
-  .flow-card h3{font-size:19px}
+  .flow-card h3{font-size:28px}
   .flow-body{display:block}
 }
 
