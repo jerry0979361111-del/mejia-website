@@ -8,7 +8,7 @@ import { projects, projectUrl, stageLabel, typeLabel } from '../data/projects';
 const points = projects
   .filter((p) => p.geo)
   .map((p) => ({
-    slug: p.slug, name: p.name, url: projectUrl(p), image: p.image, price: p.price, city: p.city,
+    slug: p.slug, name: p.name, url: projectUrl(p), image: p.thumbs?.[0] || p.image, price: p.price, city: p.city,
     loc: `${cityName(p.city)} · ${p.suburb}`, tags: `${stageLabel[p.stage]} · ${typeLabel[p.type]}`, geo: p.geo,
   }));
 const cityButtons = cities.filter((c) => points.some((p) => p.city === c.id));
@@ -42,7 +42,7 @@ const cityButtons = cities.filter((c) => points.some((p) => p.city === c.id));
         <ul id="pmap-items">
           {points.map((p, i) => (
             <li><a href={p.url} data-i={i}>
-              <span class="th">{p.image && <img src={p.image} alt="" loading="lazy" />}</span>
+              <span class="th">{p.image && <img src={p.thumbs?.[0] || p.image} alt="" loading="lazy" />}</span>
               <span class="tx"><span class="loc">{p.loc}</span><b>{p.name}</b><span class="meta">{p.tags}{p.price && ` · ${p.price}`}</span></span>
             </a></li>
           ))}

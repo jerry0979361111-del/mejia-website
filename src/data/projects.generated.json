@@ -1,5 +1,111 @@
 [
   {
+    "slug": "new-johnston",
+    "name": "New Johnston",
+    "city": "melbourne",
+    "suburb": "Abbotsford",
+    "type": "apt",
+    "stage": "pre",
+    "use": "學區房",
+    "price": "2 房 A$94 萬起",
+    "desc": "市中心以東 2 公里，僅 46 戶低密度規劃，7 星級節能設計，如屋頂太陽能與雨水收集。202 號公車線直達墨爾本大學與市中心，更鄰近 Geelong Grammar Toorak、Camberwell Grammar、Trinity Grammar、Xavier College、MLC 女校等東區百年名校，最 Local 的區域與最道地的校區網。",
+    "developer": "DCF Property",
+    "address": "400 Johnston Street, Abbotsford VIC 3067",
+    "geo": [
+      -37.80079,
+      145.00287
+    ],
+    "completion": "2027-06-30",
+    "featured": false,
+    "image": "/img/projects/new-johnston.webp",
+    "landscape": true,
+    "gallery": [
+      {
+        "src": "/img/projects/new-johnston-1.webp",
+        "w": 1600,
+        "h": 1133
+      },
+      {
+        "src": "/img/projects/new-johnston-2.webp",
+        "w": 1600,
+        "h": 1133
+      },
+      {
+        "src": "/img/projects/new-johnston-3.webp",
+        "w": 1600,
+        "h": 1133
+      },
+      {
+        "src": "/img/projects/new-johnston-4.webp",
+        "w": 1600,
+        "h": 1133
+      }
+    ],
+    "thumbs": [
+      "/img/projects/new-johnston-sm.webp",
+      "/img/projects/new-johnston-1-sm.webp",
+      "/img/projects/new-johnston-2-sm.webp",
+      "/img/projects/new-johnston-3-sm.webp",
+      "/img/projects/new-johnston-4-sm.webp"
+    ],
+    "notionCreated": "2026-12-16T11:32:00.000Z",
+    "notionUpdated": "2026-12-16T11:38:00.000Z"
+  },
+  {
+    "slug": "ruby-ruby",
+    "name": "Ruby Ruby",
+    "city": "brisbane",
+    "suburb": "Milton",
+    "type": "apt",
+    "stage": "pre",
+    "use": "大學區房",
+    "price": "2 房 A$86.5 萬起",
+    "desc": "位於布里斯本西區 Milton 核心商圈，距 CBD 約 2 公里，步行可達 Suncorp 體育場與渡輪站，周邊有 UQ、QUT、Kelvin Grove State College 與 Brisbane Grammar 等校網，二房 80 幾萬起，適合留學自住或投資收租。",
+    "developer": "Kokoda Property",
+    "address": "12 Crombie Street, Milton QLD 4064",
+    "geo": [
+      -27.46967,
+      153.00705
+    ],
+    "completion": "",
+    "featured": false,
+    "image": "/img/projects/ruby-ruby.webp",
+    "landscape": true,
+    "gallery": [],
+    "thumbs": [
+      "/img/projects/ruby-ruby-sm.webp"
+    ],
+    "notionCreated": "2026-12-11T02:07:00.000Z",
+    "notionUpdated": "2026-12-11T02:07:00.000Z"
+  },
+  {
+    "slug": "aura-at-melbourne-square",
+    "name": "AURA at Melbourne Square",
+    "city": "melbourne",
+    "suburb": "Southbank",
+    "type": "apt",
+    "stage": "pre",
+    "use": "投資",
+    "price": "Studio A$57 萬起",
+    "desc": "Melbourne Square 大型地標社區第三期，OSK Property 開發，COX、DKO 與 Oculus 設計，提供 Studio 至 3 房與 Alta 頂級住宅，社區自帶 Woolworths、托兒中心與 3,745 平方公尺 Kennedy Park，步行可達 Crown 與 Southbank 河岸。",
+    "developer": "OSK Property",
+    "address": "7 Hoff Boulevard, Southbank VIC 3006",
+    "geo": [
+      -37.82513,
+      144.96402
+    ],
+    "completion": "",
+    "featured": false,
+    "image": "/img/projects/aura-at-melbourne-square.webp",
+    "landscape": true,
+    "gallery": [],
+    "thumbs": [
+      "/img/projects/aura-at-melbourne-square-sm.webp"
+    ],
+    "notionCreated": "2026-12-06T21:59:00.000Z",
+    "notionUpdated": "2026-12-06T22:00:00.000Z"
+  },
+  {
     "slug": "aurum",
     "name": "Aurum",
     "city": "melbourne",
@@ -12,16 +118,19 @@
     "developer": "Sime Darby Property Berhad",
     "address": "380 Queen St, Melbourne VIC 3000",
     "geo": [
-      -37.81493,
-      144.96076
+      -37.80961,
+      144.95851
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/aurum.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/aurum-sm.webp"
+    ],
     "notionCreated": "2026-11-20T02:23:00.000Z",
-    "notionUpdated": "2026-11-24T03:07:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "the-parker",
@@ -32,20 +141,23 @@
     "stage": "pre",
     "use": "自住房",
     "price": "A$67.5 萬起",
-    "desc": "Caulfield公園正對面的6層樓石材精品公寓，僅24戶，Abadeen開發，鄰近Chadstone購物中心與Monash大學，2027準現房。",
+    "desc": "Caulfield 公園第一排，正對約 28 公頃的綠地休閒空間，有湖畔、運動中心與網球場。六層樓高石材精品公寓，鄰近南半球最大的 Chadstone 購物中心，距 Monash 大學約 3 公里，周邊有 Melbourne Grammar、Caulfield Grammar 等名校，2027 年準現房。",
     "developer": "Abadeen",
     "address": "219 Balaclava Rd, Caulfield North VIC 3161",
     "geo": [
-      -37.87288,
-      145.02525
+      -37.87289,
+      145.02519
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/the-parker.webp",
     "landscape": false,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/the-parker-sm.webp"
+    ],
     "notionCreated": "2026-11-04T07:19:00.000Z",
-    "notionUpdated": "2026-11-24T03:07:00.000Z"
+    "notionUpdated": "2026-12-16T10:49:00.000Z"
   },
   {
     "slug": "villea-palm-beach",
@@ -61,15 +173,43 @@
     "address": "26 Mawarra St, Palm Beach QLD 4221",
     "geo": [
       -28.10746,
-      153.46282
+      153.46159
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/villea-palm-beach.webp",
     "landscape": false,
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "/img/projects/villea-palm-beach-1.webp",
+        "w": 1563,
+        "h": 1600
+      },
+      {
+        "src": "/img/projects/villea-palm-beach-2.webp",
+        "w": 1600,
+        "h": 1076
+      },
+      {
+        "src": "/img/projects/villea-palm-beach-3.webp",
+        "w": 1600,
+        "h": 1076
+      },
+      {
+        "src": "/img/projects/villea-palm-beach-4.webp",
+        "w": 1152,
+        "h": 1600
+      }
+    ],
+    "thumbs": [
+      "/img/projects/villea-palm-beach-sm.webp",
+      "/img/projects/villea-palm-beach-1-sm.webp",
+      "/img/projects/villea-palm-beach-2-sm.webp",
+      "/img/projects/villea-palm-beach-3-sm.webp",
+      "/img/projects/villea-palm-beach-4-sm.webp"
+    ],
     "notionCreated": "2026-11-04T07:19:00.000Z",
-    "notionUpdated": "2026-11-24T03:07:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "harbourside-residences",
@@ -84,16 +224,19 @@
     "developer": "Mirvac",
     "address": "8 Darling Drive, Sydney NSW 2000",
     "geo": [
-      -33.87055,
-      151.1983
+      -33.87172,
+      151.19897
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/harbourside-residences.webp",
     "landscape": false,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/harbourside-residences-sm.webp"
+    ],
     "notionCreated": "2026-11-03T12:39:00.000Z",
-    "notionUpdated": "2026-11-03T12:44:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "the-botany",
@@ -108,16 +251,144 @@
     "developer": "HYG",
     "address": "219-231 Botany Road, Waterloo NSW 2017",
     "geo": [
-      -33.89566,
-      151.19895
+      -33.90333,
+      151.20244
     ],
     "completion": "",
-    "featured": false,
+    "featured": true,
     "image": "/img/projects/the-botany.webp",
-    "landscape": false,
-    "gallery": [],
+    "landscape": true,
+    "gallery": [
+      {
+        "src": "/img/projects/the-botany-1.webp",
+        "w": 2000,
+        "h": 1215
+      },
+      {
+        "src": "/img/projects/the-botany-2.webp",
+        "w": 2000,
+        "h": 1240
+      },
+      {
+        "src": "/img/projects/the-botany-3.webp",
+        "w": 2000,
+        "h": 1500
+      },
+      {
+        "src": "/img/projects/the-botany-4.webp",
+        "w": 2000,
+        "h": 1500
+      },
+      {
+        "src": "/img/projects/the-botany-5.webp",
+        "w": 2000,
+        "h": 1331
+      },
+      {
+        "src": "/img/projects/the-botany-6.webp",
+        "w": 2000,
+        "h": 1333
+      },
+      {
+        "src": "/img/projects/the-botany-7.webp",
+        "w": 2000,
+        "h": 1331
+      },
+      {
+        "src": "/img/projects/the-botany-8.webp",
+        "w": 2000,
+        "h": 1332
+      },
+      {
+        "src": "/img/projects/the-botany-9.webp",
+        "w": 2000,
+        "h": 1326
+      },
+      {
+        "src": "/img/projects/the-botany-10.webp",
+        "w": 2000,
+        "h": 1332
+      },
+      {
+        "src": "/img/projects/the-botany-11.webp",
+        "w": 2000,
+        "h": 1334
+      },
+      {
+        "src": "/img/projects/the-botany-12.webp",
+        "w": 2000,
+        "h": 1332
+      },
+      {
+        "src": "/img/projects/the-botany-13.webp",
+        "w": 2000,
+        "h": 1332
+      },
+      {
+        "src": "/img/projects/the-botany-14.webp",
+        "w": 2000,
+        "h": 1500
+      },
+      {
+        "src": "/img/projects/the-botany-15.webp",
+        "w": 2000,
+        "h": 1500
+      },
+      {
+        "src": "/img/projects/the-botany-16.webp",
+        "w": 2000,
+        "h": 1333
+      },
+      {
+        "src": "/img/projects/the-botany-17.webp",
+        "w": 2000,
+        "h": 1333
+      },
+      {
+        "src": "/img/projects/the-botany-18.webp",
+        "w": 2000,
+        "h": 1333
+      },
+      {
+        "src": "/img/projects/the-botany-19.webp",
+        "w": 2000,
+        "h": 1325
+      },
+      {
+        "src": "/img/projects/the-botany-20.webp",
+        "w": 2000,
+        "h": 1332
+      },
+      {
+        "src": "/img/projects/the-botany-21.webp",
+        "w": 2000,
+        "h": 1332
+      },
+      {
+        "src": "/img/projects/the-botany-22.webp",
+        "w": 2000,
+        "h": 1334
+      },
+      {
+        "src": "/img/projects/the-botany-23.webp",
+        "w": 2000,
+        "h": 1334
+      },
+      {
+        "src": "/img/projects/the-botany-24.webp",
+        "w": 2000,
+        "h": 1332
+      }
+    ],
+    "thumbs": [
+      "/img/projects/the-botany-sm.webp",
+      "/img/projects/the-botany-1-sm.webp",
+      "/img/projects/the-botany-2-sm.webp",
+      "/img/projects/the-botany-3-sm.webp",
+      "/img/projects/the-botany-4-sm.webp"
+    ],
     "notionCreated": "2026-11-03T12:39:00.000Z",
-    "notionUpdated": "2026-11-03T12:44:00.000Z"
+    "notionUpdated": "2026-12-09T05:33:00.000Z"
   },
   {
     "slug": "zetland-square",
@@ -132,16 +403,19 @@
     "developer": "Meriton",
     "address": "118-130 Epsom Road, Zetland NSW 2017",
     "geo": [
-      -33.91213,
-      151.21227
+      -33.91122,
+      151.21072
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/zetland-square.webp",
     "landscape": false,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/zetland-square-sm.webp"
+    ],
     "notionCreated": "2026-11-03T12:39:00.000Z",
-    "notionUpdated": "2026-11-03T12:44:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "77-oro",
@@ -156,16 +430,19 @@
     "developer": "PSA Group",
     "address": "77 Pohlman Street, Southport QLD 4215",
     "geo": [
-      -27.97242,
-      153.40249
+      -27.9723,
+      153.40355
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/77-oro.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/77-oro-sm.webp"
+    ],
     "notionCreated": "2026-11-03T11:43:00.000Z",
-    "notionUpdated": "2026-11-03T12:44:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "woodcarver",
@@ -180,16 +457,19 @@
     "developer": "Verso Projects",
     "address": "Priestdale Road, Rochedale QLD 4123",
     "geo": [
-      -27.58731,
-      153.12343
+      -27.58464,
+      153.11103
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/woodcarver.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/woodcarver-sm.webp"
+    ],
     "notionCreated": "2026-08-26T10:56:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "genesis-burwood",
@@ -204,16 +484,17 @@
     "developer": "Forte Property Group",
     "address": "50 Belmore St, Burwood NSW 2134",
     "geo": [
-      -33.87886,
-      151.10297
+      -33.87879,
+      151.10061
     ],
     "completion": "2026-02-09",
     "featured": false,
     "image": "",
     "landscape": false,
     "gallery": [],
+    "thumbs": [],
     "notionCreated": "2026-08-18T13:43:00.000Z",
-    "notionUpdated": "2026-11-03T06:24:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "bryson",
@@ -228,16 +509,19 @@
     "developer": "Goldfields",
     "address": "3 Wilson St, Chatswood NSW 2067",
     "geo": [
-      -33.79261,
-      151.18036
+      -33.7923,
+      151.18042
     ],
     "completion": "2026-12-30",
     "featured": false,
     "image": "/img/projects/bryson.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/bryson-sm.webp"
+    ],
     "notionCreated": "2026-08-18T11:26:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "the-oscar",
@@ -252,16 +536,19 @@
     "developer": "Meriton",
     "address": "204 Alice Street, Brisbane QLD 4000",
     "geo": [
-      -27.47258,
-      153.02971
+      -27.47248,
+      153.02938
     ],
     "completion": "",
     "featured": true,
     "image": "/img/projects/the-oscar.webp",
     "landscape": false,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/the-oscar-sm.webp"
+    ],
     "notionCreated": "2026-08-14T07:49:00.000Z",
-    "notionUpdated": "2026-10-01T01:40:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "ethos",
@@ -276,16 +563,19 @@
     "developer": "Central Element",
     "address": "15 Ellis St, Chatswood NSW 2067",
     "geo": [
-      -33.79981,
-      151.17952
+      -33.79978,
+      151.17954
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/ethos.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/ethos-sm.webp"
+    ],
     "notionCreated": "2026-08-08T10:49:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "first-light",
@@ -300,16 +590,19 @@
     "developer": "DCF Property",
     "address": "28 Albert Road, South Melbourne VIC 3205",
     "geo": [
-      -37.83356,
-      144.97121
+      -37.83361,
+      144.97146
     ],
     "completion": "",
     "featured": true,
     "image": "/img/projects/first-light.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/first-light-sm.webp"
+    ],
     "notionCreated": "2026-08-08T06:00:00.000Z",
-    "notionUpdated": "2026-10-01T01:40:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "albertine",
@@ -324,16 +617,19 @@
     "developer": "Mirvac",
     "address": "31 Queens Rd, Melbourne VIC 3004",
     "geo": [
-      -37.84307,
-      144.97587
+      -37.84308,
+      144.97586
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/albertine.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/albertine-sm.webp"
+    ],
     "notionCreated": "2026-08-03T05:08:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "paradiso-place",
@@ -348,16 +644,19 @@
     "developer": "SPG Land",
     "address": "103 Ferny Avenue, Surfers Paradise QLD 4217",
     "geo": [
-      -27.99371,
-      153.4279
+      -27.99407,
+      153.42897
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/paradiso-place.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/paradiso-place-sm.webp"
+    ],
     "notionCreated": "2026-07-29T07:10:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "fitzroy-quarter",
@@ -372,16 +671,19 @@
     "developer": "Milieu Property",
     "address": "433 Smith Street, Fitzroy VIC 3065",
     "geo": [
-      -37.80655,
-      144.98296
+      -37.79273,
+      144.98506
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/fitzroy-quarter.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/fitzroy-quarter-sm.webp"
+    ],
     "notionCreated": "2026-07-23T10:39:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "lakeside-villas",
@@ -396,16 +698,19 @@
     "developer": "Keylin 與 Kinstone Group",
     "address": "6 Lake Serenity Boulevard, Helensvale QLD 4212",
     "geo": [
-      -27.89056,
-      153.35837
+      -27.88979,
+      153.35838
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/lakeside-villas.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/lakeside-villas-sm.webp"
+    ],
     "notionCreated": "2026-07-21T09:43:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "uniq-residences",
@@ -420,16 +725,19 @@
     "developer": "Devlink Group",
     "address": "2 Waterford Court, Bundall QLD 4217",
     "geo": [
-      -27.99968,
-      153.40578
+      -27.99996,
+      153.40607
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/uniq-residences.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/uniq-residences-sm.webp"
+    ],
     "notionCreated": "2026-07-21T09:39:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "como-varsity-lakes",
@@ -444,16 +752,19 @@
     "developer": "Red & Co.",
     "address": "22 Lake Street, Varsity Lakes QLD 4227",
     "geo": [
-      -28.07693,
-      153.41425
+      -28.07715,
+      153.41521
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/como-varsity-lakes.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/como-varsity-lakes-sm.webp"
+    ],
     "notionCreated": "2026-07-21T09:36:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "broadhaven-residences",
@@ -468,16 +779,19 @@
     "developer": "Unison Projects",
     "address": "36 Jimmieson Avenue, Labrador QLD 4215",
     "geo": [
-      -27.9544,
-      153.39713
+      -27.95423,
+      153.39593
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/broadhaven-residences.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/broadhaven-residences-sm.webp"
+    ],
     "notionCreated": "2026-07-20T20:07:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "cypress",
@@ -492,16 +806,19 @@
     "developer": "Meriton",
     "address": "3 Cypress Avenue, Surfers Paradise QLD 4217",
     "geo": [
-      -27.99663,
-      153.42651
+      -27.99652,
+      153.42856
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/cypress.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/cypress-sm.webp"
+    ],
     "notionCreated": "2026-07-20T20:05:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "iconica",
@@ -516,16 +833,19 @@
     "developer": "Meriton",
     "address": "152 Esplanade, Surfers Paradise QLD 4217",
     "geo": [
-      -27.99209,
-      153.43007
+      -27.99208,
+      153.42997
     ],
     "completion": "",
     "featured": true,
     "image": "/img/projects/iconica.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/iconica-sm.webp"
+    ],
     "notionCreated": "2026-07-20T20:03:00.000Z",
-    "notionUpdated": "2026-10-01T01:40:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "the-landmark",
@@ -540,16 +860,19 @@
     "developer": "Aniko Group",
     "address": "14 Seaview Avenue, Mermaid Beach QLD 4218",
     "geo": [
-      -28.03824,
-      153.43227
+      -28.03776,
+      153.43144
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/the-landmark.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/the-landmark-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:58:00.000Z",
-    "notionUpdated": "2026-11-24T03:07:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "the-waverley-residences",
@@ -564,16 +887,19 @@
     "developer": "Sutherland Projects",
     "address": "15-17 Waverley Street, Southport QLD 4215",
     "geo": [
-      -27.97387,
-      153.41313
+      -27.97365,
+      153.41349
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/the-waverley-residences.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/the-waverley-residences-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:56:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "calli",
@@ -588,16 +914,19 @@
     "developer": "Bold Living Homes",
     "address": "45 Gordon Drive, Upper Coomera QLD 4209",
     "geo": [
-      -27.87066,
-      153.28096
+      -27.87228,
+      153.27918
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/calli.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/calli-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:54:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "sanctuary-point",
@@ -612,16 +941,19 @@
     "developer": "Mulpha Australia",
     "address": "1 Masthead Way, Sanctuary Cove QLD 4212",
     "geo": [
-      -27.85335,
-      153.36184
+      -27.85345,
+      153.36192
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/sanctuary-point.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/sanctuary-point-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:50:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "elevaire-palm-beach",
@@ -636,16 +968,19 @@
     "developer": "Evoke Property Group",
     "address": "1409-1411 Gold Coast Highway, Palm Beach QLD 4221",
     "geo": [
-      -28.12017,
-      153.47219
+      -28.10492,
+      153.46433
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/elevaire-palm-beach.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/elevaire-palm-beach-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:48:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "the-lanes",
@@ -660,16 +995,19 @@
     "developer": "The Pradella Group",
     "address": "41 Tondara Lane, West End QLD 4101",
     "geo": [
-      -27.48527,
-      153.00082
+      -27.48529,
+      153.00071
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/the-lanes.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/the-lanes-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:46:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "la-belle-indooroopilly",
@@ -685,15 +1023,18 @@
     "address": "58 Rennie Street, Indooroopilly QLD 4068",
     "geo": [
       -27.49712,
-      152.98156
+      152.98161
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/la-belle-indooroopilly.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/la-belle-indooroopilly-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:42:00.000Z",
-    "notionUpdated": "2026-11-03T08:30:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "quartet-milton",
@@ -708,16 +1049,19 @@
     "developer": "Goldfields",
     "address": "33 Manning Street, Milton QLD 4064",
     "geo": [
-      -27.47043,
-      153.00554
+      -27.47108,
+      153.00559
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/quartet-milton.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/quartet-milton-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:38:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "callista-on-park",
@@ -732,16 +1076,19 @@
     "developer": "Sekisui House",
     "address": "49 Mollison Street, West End QLD 4101",
     "geo": [
-      -27.47715,
-      153.01209
+      -27.47741,
+      153.01192
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/callista-on-park.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/callista-on-park-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:36:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "elisi-residences",
@@ -756,16 +1103,19 @@
     "developer": "開發商資訊待確認",
     "address": "17 Ferry Road, West End QLD 4101",
     "geo": [
-      -27.48587,
-      153.00003
+      -27.48581,
+      153.00016
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/elisi-residences.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/elisi-residences-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:31:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "laurea",
@@ -780,16 +1130,19 @@
     "developer": "icon.X",
     "address": "15 Crown Street, Holland Park West QLD 4121",
     "geo": [
-      -27.51988,
-      153.05845
+      -27.51892,
+      153.05929
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/laurea.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/laurea-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:29:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "jardinia",
@@ -804,16 +1157,19 @@
     "developer": "Pradella Property",
     "address": "26-36 Shottery Street, Yeronga QLD 4104",
     "geo": [
-      -27.516,
-      153.01601
+      -27.51695,
+      153.01608
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/jardinia.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/jardinia-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:27:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "13-hamley-street",
@@ -828,16 +1184,17 @@
     "developer": "Citimax Property Group",
     "address": "13 Hamley Street, Wooloowin QLD 4030",
     "geo": [
-      -27.41899,
-      153.04539
+      -27.41897,
+      153.0454
     ],
     "completion": "",
     "featured": false,
     "image": "",
     "landscape": false,
     "gallery": [],
+    "thumbs": [],
     "notionCreated": "2026-07-20T19:25:00.000Z",
-    "notionUpdated": "2026-09-30T16:58:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "7-victoria-street",
@@ -852,16 +1209,17 @@
     "developer": "Citimax Property Group",
     "address": "7 Victoria Street, Clayfield QLD 4011",
     "geo": [
-      -27.41846,
-      153.05452
+      -27.41841,
+      153.05453
     ],
     "completion": "",
     "featured": false,
     "image": "",
     "landscape": false,
     "gallery": [],
+    "thumbs": [],
     "notionCreated": "2026-07-20T19:24:00.000Z",
-    "notionUpdated": "2026-09-30T16:59:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "mayne-street-terrace-homes",
@@ -876,16 +1234,19 @@
     "developer": "開發商資訊待確認",
     "address": "2-10 Mayne Street, Toowong QLD 4066",
     "geo": [
-      -27.48986,
-      152.98995
+      -27.49007,
+      152.99032
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/mayne-street-terrace-homes.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/mayne-street-terrace-homes-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:21:00.000Z",
-    "notionUpdated": "2026-11-03T08:30:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "murcia-residences",
@@ -900,7 +1261,7 @@
     "developer": "Sarazin",
     "address": "9 Overend Street, East Brisbane QLD 4169",
     "geo": [
-      -27.48855,
+      -27.4885,
       153.04013
     ],
     "completion": "",
@@ -908,8 +1269,11 @@
     "image": "/img/projects/murcia-residences.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/murcia-residences-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:20:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "the-abbotsford",
@@ -924,16 +1288,19 @@
     "developer": "Core Property Partners",
     "address": "39 Abbotsford Road, Bowen Hills QLD 4006",
     "geo": [
-      -27.44595,
-      153.03849
+      -27.44593,
+      153.03843
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/the-abbotsford.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/the-abbotsford-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:18:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "springvale-residences",
@@ -948,16 +1315,19 @@
     "developer": "Effinity Projects",
     "address": "45 Maryland Street, Stafford Heights QLD 4053",
     "geo": [
-      -27.39442,
-      153.01183
+      -27.3934,
+      153.01133
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/springvale-residences.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/springvale-residences-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:14:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "the-leaf-ii",
@@ -972,16 +1342,19 @@
     "developer": "SC Urban / SC Finance Corporation",
     "address": "38 & 42 Cortis Street, Mount Gravatt East QLD 4122",
     "geo": [
-      -27.54012,
-      153.08212
+      -27.53996,
+      153.08258
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/the-leaf-ii.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/the-leaf-ii-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:13:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "rivergreen",
@@ -996,16 +1369,19 @@
     "developer": "Silverstone Developments",
     "address": "330 Macarthur Avenue, Hamilton QLD 4007",
     "geo": [
-      -27.43977,
-      153.0705
+      -27.44238,
+      153.08427
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/rivergreen.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/rivergreen-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:11:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "the-marigold",
@@ -1020,16 +1396,19 @@
     "developer": "Verso Projects",
     "address": "35 Merivale Street, South Brisbane QLD 4101",
     "geo": [
-      -27.47588,
-      153.01707
+      -27.47408,
+      153.01623
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/the-marigold.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/the-marigold-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:09:00.000Z",
-    "notionUpdated": "2026-11-03T08:30:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "solis",
@@ -1044,16 +1423,19 @@
     "developer": "SC Urban / SC Finance Corporation",
     "address": "255-261 Beenleigh Road, Sunnybank QLD 4109",
     "geo": [
-      -27.57663,
-      153.04137
+      -27.57959,
+      153.04393
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/solis.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/solis-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:07:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "sofia",
@@ -1068,16 +1450,19 @@
     "developer": "Bellevue Queensland",
     "address": "35 Swann Road, Taringa QLD 4068",
     "geo": [
-      -27.49562,
-      152.97896
+      -27.49553,
+      152.97902
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/sofia.webp",
     "landscape": false,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/sofia-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:02:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "keystone-residences",
@@ -1092,16 +1477,19 @@
     "developer": "icon.X",
     "address": "6-8 Key Street, Morningside QLD 4170",
     "geo": [
-      -27.46891,
-      153.07273
+      -27.46907,
+      153.07184
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/keystone-residences.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/keystone-residences-sm.webp"
+    ],
     "notionCreated": "2026-07-20T19:00:00.000Z",
-    "notionUpdated": "2026-11-20T02:17:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "armida",
@@ -1116,16 +1504,19 @@
     "developer": "開發商資訊待確認",
     "address": "319 Gardner Road, Rochedale QLD 4123",
     "geo": [
-      -27.57625,
-      153.11257
+      -27.57655,
+      153.11428
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/armida.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/armida-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:58:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "verde-southbank",
@@ -1140,16 +1531,19 @@
     "developer": "Virgate Property Group",
     "address": "85 Coventry Street, Southbank VIC 3006",
     "geo": [
-      -37.82987,
-      144.96708
+      -37.83008,
+      144.96713
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/verde-southbank.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/verde-southbank-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:56:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "640-bourke-street",
@@ -1164,16 +1558,19 @@
     "developer": "Far East Consortium",
     "address": "640 Bourke Street, Melbourne VIC 3000",
     "geo": [
-      -37.81648,
-      144.95456
+      -37.81654,
+      144.95468
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/640-bourke-street.webp",
     "landscape": false,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/640-bourke-street-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:54:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "flagstaff-hill",
@@ -1188,16 +1585,17 @@
     "developer": "UAG",
     "address": "45-55 Dudley Street, West Melbourne VIC 3003",
     "geo": [
-      -37.81259,
-      144.94327
+      -37.81,
+      144.95096
     ],
     "completion": "",
     "featured": false,
     "image": "",
     "landscape": false,
     "gallery": [],
+    "thumbs": [],
     "notionCreated": "2026-07-20T18:52:00.000Z",
-    "notionUpdated": "2026-09-30T16:51:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "eastwood-residences",
@@ -1212,16 +1610,17 @@
     "developer": "建築:Jesse Ant Architects;景觀:John Patrick Landscape Architects",
     "address": "44-46 Bond Street, Ringwood VIC 3134",
     "geo": [
-      -37.81367,
-      145.22229
+      -37.81378,
+      145.2221
     ],
     "completion": "",
     "featured": false,
     "image": "",
     "landscape": false,
     "gallery": [],
+    "thumbs": [],
     "notionCreated": "2026-07-20T18:50:00.000Z",
-    "notionUpdated": "2026-09-30T16:51:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "como-terraces",
@@ -1236,16 +1635,19 @@
     "developer": "Cbus Property & Sterling Global",
     "address": "139 Alexandra Avenue, South Yarra VIC 3141",
     "geo": [
-      -37.83526,
-      145.00197
+      -37.83426,
+      145.00142
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/como-terraces.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/como-terraces-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:43:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "437-st-kilda-road",
@@ -1260,16 +1662,19 @@
     "developer": "Cbus Property",
     "address": "437 St Kilda Road, Melbourne VIC 3004",
     "geo": [
-      -37.83909,
-      144.97751
+      -37.83914,
+      144.97773
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/437-st-kilda-road.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/437-st-kilda-road-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:41:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "380-melbourne",
@@ -1284,16 +1689,19 @@
     "developer": "Brady Group",
     "address": "380 Lonsdale Street, Melbourne VIC 3000",
     "geo": [
-      -37.81232,
-      144.96139
+      -37.81223,
+      144.96119
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/380-melbourne.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/380-melbourne-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:37:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "aspire-melbourne",
@@ -1308,16 +1716,19 @@
     "developer": "ICD Property",
     "address": "295 King Street, Melbourne VIC 3000",
     "geo": [
-      -37.81335,
-      144.95393
+      -37.81324,
+      144.95401
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/aspire-melbourne.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/aspire-melbourne-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:35:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "the-canopy-on-normanby",
@@ -1332,16 +1743,19 @@
     "developer": "Gamuda Land",
     "address": "272 Normanby Road, South Melbourne VIC 3205",
     "geo": [
-      -37.82997,
-      144.94672
+      -37.82972,
+      144.94639
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/the-canopy-on-normanby.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/the-canopy-on-normanby-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:33:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "oasis-residences",
@@ -1356,16 +1770,19 @@
     "developer": "Holder East",
     "address": "1-13 Cobden St, South Melbourne VIC 3205",
     "geo": [
-      -37.83604,
-      144.96526
+      -37.8339,
+      144.96959
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/oasis-residences.webp",
     "landscape": false,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/oasis-residences-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:30:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "neue-grand",
@@ -1381,15 +1798,18 @@
     "address": "613 St Kilda Road, Melbourne VIC 3004",
     "geo": [
       -37.85158,
-      144.98158
+      144.98178
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/neue-grand.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/neue-grand-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:25:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "park-modern",
@@ -1404,16 +1824,19 @@
     "developer": "Time & Place",
     "address": "11 Dorcas St, South Melbourne VIC 3205",
     "geo": [
-      -37.83433,
-      144.95597
+      -37.83046,
+      144.97027
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/park-modern.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/park-modern-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:23:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "atlas-melbourne",
@@ -1428,16 +1851,19 @@
     "developer": "Setia",
     "address": "383 La Trobe Street, Melbourne VIC 3000",
     "geo": [
-      -37.8116,
-      144.95813
+      -37.81154,
+      144.95815
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/atlas-melbourne.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/atlas-melbourne-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:21:00.000Z",
-    "notionUpdated": "2026-11-03T08:30:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "murrumbeena-place",
@@ -1452,16 +1878,19 @@
     "developer": "MAKE",
     "address": "473 Neerim Road, Murrumbeena VIC 3163",
     "geo": [
-      -37.89094,
-      145.06996
+      -37.88999,
+      145.06757
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/murrumbeena-place.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/murrumbeena-place-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:19:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "623-collins",
@@ -1476,16 +1905,19 @@
     "developer": "Sterling Global",
     "address": "607-623 Collins Street & 66-70 Spencer Street, Melbourne VIC 3000",
     "geo": [
-      -37.81417,
-      144.96556
+      -37.81921,
+      144.95444
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/623-collins.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/623-collins-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:17:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "msq-blvd-at-melbourne-square",
@@ -1500,16 +1932,19 @@
     "developer": "OSK Property",
     "address": "19 Hoff Boulevard, Southbank VIC 3006",
     "geo": [
-      -37.82547,
-      144.96382
+      -37.82569,
+      144.96441
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/msq-blvd-at-melbourne-square.webp",
     "landscape": false,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/msq-blvd-at-melbourne-square-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:14:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T22:01:00.000Z"
   },
   {
     "slug": "671-chapel-street",
@@ -1524,16 +1959,19 @@
     "developer": "CASA",
     "address": "671 Chapel Street, South Yarra VIC 3141",
     "geo": [
-      -37.84431,
-      144.99465
+      -37.83589,
+      144.99594
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/671-chapel-street.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/671-chapel-street-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:12:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "the-one",
@@ -1543,21 +1981,24 @@
     "type": "apt",
     "stage": "pre",
     "use": "投資",
-    "price": "1 房 A$70 萬起",
-    "desc": "PDG 投資約 A$15 億打造的 71 層水岸地標，正對 Yarra 河、位於 CBD 與 Southbank 交會點，COX + ODO 建築設計，目前開放優先登記。",
+    "price": "1 房 A$68.7 萬起",
+    "desc": "位於墨爾本最核心的河岸地王——皇后大橋 1 號，正對 Crown 娛樂中心、亞拉河畔商圈與 CBD，步行即達 Flinders 車站、聯邦廣場、藝術中心與州立博物館商圈。墨爾本 40 年歷史開發商 PDG 所推動，規劃 71 層城市地標，結合「文華東方」酒店式管理，打造墨爾本市中心河岸的地標型門戶長線資產。",
     "developer": "PDG",
-    "address": "1-29 Queens Bridge Street, Southbank VIC 3006",
+    "address": "1 Queens Bridge Street, Southbank VIC 3006",
     "geo": [
-      -37.8241,
-      144.9606
+      -37.82192,
+      144.96162
     ],
     "completion": "",
     "featured": true,
     "image": "/img/projects/the-one.webp",
     "landscape": false,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/the-one-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:09:00.000Z",
-    "notionUpdated": "2026-10-01T01:40:00.000Z"
+    "notionUpdated": "2026-12-06T21:58:00.000Z"
   },
   {
     "slug": "the-queensbridge-building",
@@ -1572,16 +2013,19 @@
     "developer": "Time & Place",
     "address": "88 Queens Bridge Street, Southbank VIC 3006",
     "geo": [
-      -37.82356,
-      144.96062
+      -37.82486,
+      144.96008
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/the-queensbridge-building.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/the-queensbridge-building-sm.webp"
+    ],
     "notionCreated": "2026-07-20T18:06:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "northcote-collective",
@@ -1596,16 +2040,19 @@
     "developer": "Abadeen Group",
     "address": "2-6 Northcote Street, Naremburn NSW 2065",
     "geo": [
-      -33.81508,
-      151.19965
+      -33.82091,
+      151.19507
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/northcote-collective.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/northcote-collective-sm.webp"
+    ],
     "notionCreated": "2026-07-20T17:42:00.000Z",
-    "notionUpdated": "2026-11-04T09:42:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "the-collective",
@@ -1620,16 +2067,19 @@
     "developer": "TWT Property Group",
     "address": "23-35 Atchison Street, St Leonards NSW 2065",
     "geo": [
-      -33.82293,
-      151.19808
+      -33.82321,
+      151.19834
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/the-collective.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/the-collective-sm.webp"
+    ],
     "notionCreated": "2026-07-20T17:40:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "koyo",
@@ -1644,16 +2094,19 @@
     "developer": "Abadeen Group",
     "address": "1-11 Rodborough Avenue, Crows Nest NSW 2065",
     "geo": [
-      -33.82827,
-      151.20794
+      -33.82834,
+      151.20828
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/koyo.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/koyo-sm.webp"
+    ],
     "notionCreated": "2026-07-20T10:54:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "park-avenue",
@@ -1668,16 +2121,19 @@
     "developer": "JQZ",
     "address": "27-47 Berry Road, St Leonards NSW 2065",
     "geo": [
-      -33.82449,
-      151.19234
+      -33.8261,
+      151.19181
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/park-avenue.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/park-avenue-sm.webp"
+    ],
     "notionCreated": "2026-07-20T10:23:00.000Z",
-    "notionUpdated": "2026-11-24T03:07:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "anderson",
@@ -1692,16 +2148,19 @@
     "developer": "Changfa Group 與 Huirong Group 聯合開發",
     "address": "54-56 Anderson Street, Chatswood NSW 2067",
     "geo": [
-      -33.79398,
-      151.18214
+      -33.79274,
+      151.18126
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/anderson.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/anderson-sm.webp"
+    ],
     "notionCreated": "2026-07-20T09:46:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   },
   {
     "slug": "aura",
@@ -1716,15 +2175,18 @@
     "developer": "Aqualand",
     "address": "168 Walker Street, North Sydney NSW 2060",
     "geo": [
-      -33.83471,
-      151.20912
+      -33.83449,
+      151.20924
     ],
     "completion": "",
     "featured": false,
     "image": "/img/projects/aura.webp",
     "landscape": true,
     "gallery": [],
+    "thumbs": [
+      "/img/projects/aura-sm.webp"
+    ],
     "notionCreated": "2026-07-16T10:40:00.000Z",
-    "notionUpdated": "2026-11-03T08:16:00.000Z"
+    "notionUpdated": "2026-12-06T21:52:00.000Z"
   }
 ]

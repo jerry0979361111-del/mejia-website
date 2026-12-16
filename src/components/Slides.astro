@@ -1,0 +1,19 @@
+---
+// 建案圖左右滑（CSS scroll-snap，不用套件）。只先載入第一張；其餘等使用者滑、按箭頭或游標移上去才載入，不拖慢頁面。
+// 卡片用 thumbs（800px 小圖，每張包連結）；建案內頁用原圖。
+interface Props { images: string[]; alt: string; href?: string; eager?: boolean }
+const { images, alt, href, eager = false } = Astro.props;
+---
+<div class="slides" data-slides>
+  <div class="slides-track">
+    {images.map((src, i) => {
+      const img = i === 0
+        ? <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async">
+        : <img data-src={src} alt={`${alt} ${i + 1}`} decoding="async">;
+      return href ? <a href={href} class="slide" tabindex="-1" aria-hidden={i > 0 ? 'true' : undefined}>{img}</a> : <div class="slide">{img}</div>;
+    })}
+  </div>
+  <button type="button" class="slides-btn prev" aria-label="上一張" hidden>‹</button>
+  <button type="button" class="slides-btn next" aria-label="下一張">›</button>
+  <div class="slides-dots" aria-hidden="true">{images.map((_, i) => <i class:list={{ on: i === 0 }}></i>)}</div>
+</div>

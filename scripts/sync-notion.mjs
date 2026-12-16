@@ -10,7 +10,7 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
-import { coverFromPdf } from './pdf-cover.mjs';
+import { coverFromPdf, imagesFromPdf, fingerprint, isDuplicate } from './pdf-cover.mjs';
 
 const DATA_SOURCE_ID = '1804ad47-0ab1-4e95-ae97-3a95fb897d89';
 const NOTION_VERSION = '2025-09-03';
@@ -18,6 +18,9 @@ const IMG_DIR = 'public/img/projects';
 const OUT_FILE = 'src/data/projects.generated.json';
 const GEO_CACHE = 'scripts/geocode-cache.json';
 const PDF_CACHE = '.cache/pdf-covers'; // 從 PDF 抓出的封面（PDF 沒換就不重抓）
+const PDF_GALLERY_CACHE = '.cache/pdf-gallery'; // 從 PDF 抓出的多張建案圖
+const CARD_SLIDES = 5; // 建案卡片最多幾張可左右滑（含封面）
+const THUMB = 800; // 卡片用小圖寬度
 const STATE = { sydney: 'NSW', melbourne: 'VIC', brisbane: 'QLD', goldcoast: 'QLD', perth: 'WA' };
 
 // 沒有 NOTION_TOKEN 時不中斷：送一個佔位值，讓會自動注入授權的代理接手；真的沒授權會在第一次查詢時報錯
@@ -67,6 +70,18 @@ async function downloadCover(files, slug) {
   const img = await downloadImage(files?.[0], slug);
   return img ? { src: img.src, landscape: img.w / img.h > 1.2 } : { src: '', landscape: false };
 }
+// 同一次同步裡同一份 PDF 只下載一次（封面與多張圖共用）
+let lastPdf = { url: '', buf: null };
+async function fetchPdf(url, slug) {
+  if (lastPdf.url === url) return lastPdf.buf;
+  const res = await fetch(url);
+  if (!res.ok) { console.warn(`PDF 下載失敗（${slug}）：${res.status}`); return null; }
+  lastPdf = { url, buf: Buffer.from(await res.arrayBuffer()) };
+  return lastPdf.buf;
+}
+const pdfUrls = (files) => (files ?? []).map((f) => f?.file?.url ?? f?.external?.url).filter((u) => u && /\.pdf$/i.test(new URL(u).pathname));
+const pdfKey = (url) => createHash('sha1').update(new URL(url).pathname).digest('hex').slice(0, 16);
+
 // 沒有「封面照」時，從「建案PDF」欄位的 PDF 抓建案圖當封面（PDF 沒換就用快取）
 async function coverFromPdfFiles(files, slug) {
   for (const f of files ?? []) {
@@ -76,9 +91,9 @@ async function coverFromPdfFiles(files, slug) {
     const cached = `${PDF_CACHE}/${key}.png`;
     let png = await readFile(cached).catch(() => null);
     if (!png) {
-      const res = await fetch(url);
-      if (!res.ok) { console.warn(`PDF 下載失敗（${slug}）：${res.status}`); continue; }
-      png = await coverFromPdf(Buffer.from(await res.arrayBuffer())).catch((e) => (console.warn(`PDF 讀取失敗（${slug}）：${e.message}`), null));
+      const pdf = await fetchPdf(url, slug);
+      if (!pdf) continue;
+      png = await coverFromPdf(pdf).catch((e) => (console.warn(`PDF 讀取失敗（${slug}）：${e.message}`), null));
       if (!png) { console.warn(`PDF 裡找不到合適的建案圖：${slug}（${f.name}）`); continue; }
       await mkdir(PDF_CACHE, { recursive: true });
       await writeFile(cached, png);
@@ -88,6 +103,42 @@ async function coverFromPdfFiles(files, slug) {
   }
   return { src: '', landscape: false };
 }
+// 沒有 Notion「圖庫」時，從「建案PDF」抓多張建案圖（去掉跟封面重複的），結果快取在 .cache/pdf-gallery/<PDF>/
+async function galleryFromPdfFiles(files, slug, coverFile) {
+  const [url] = pdfUrls(files);
+  if (!url) return [];
+  const dir = `${PDF_GALLERY_CACHE}/${pdfKey(url)}`;
+  let pngs = JSON.parse(await readFile(`${dir}/list.json`, 'utf8').catch(() => 'null'));
+  if (!pngs) {
+    const pdf = await fetchPdf(url, slug);
+    if (!pdf) return [];
+    const imgs = await imagesFromPdf(pdf, CARD_SLIDES + 1).catch((e) => (console.warn(`PDF 多圖讀取失敗（${slug}）：${e.message}`), []));
+    await mkdir(dir, { recursive: true });
+    pngs = [];
+    for (const [i, png] of imgs.entries()) { await writeFile(`${dir}/${i}.png`, png); pngs.push(`${i}.png`); }
+    await writeFile(`${dir}/list.json`, JSON.stringify(pngs));
+  }
+  const coverFp = coverFile ? [await fingerprint(coverFile).catch(() => null)].filter(Boolean) : [];
+  const out = [];
+  for (const name of pngs) {
+    const png = await readFile(`${dir}/${name}`);
+    if (isDuplicate(await fingerprint(png), coverFp)) continue;
+    const n = out.length + 1;
+    const info = await sharp(png).resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(`${IMG_DIR}/${slug}-${n}.webp`);
+    out.push({ src: `/img/projects/${slug}-${n}.webp`, w: info.width, h: info.height });
+    if (out.length >= CARD_SLIDES - 1) break;
+  }
+  return out;
+}
+// 卡片用小圖（800px）：卡片一次只看到一張，不用載入 1600px 大圖
+async function thumb(src) {
+  if (!src) return '';
+  const file = `public${src}`;
+  const out = file.replace(/\.webp$/, '-sm.webp');
+  await sharp(file).resize({ width: THUMB, height: THUMB, fit: 'inside', withoutEnlargement: true }).webp({ quality: 72 }).toFile(out);
+  return src.replace(/\.webp$/, '-sm.webp');
+}
+
 // 圖庫：Notion「圖庫」欄位可放多張照片，依上傳順序顯示（最多 24 張）
 async function downloadGallery(files, slug) {
   const out = [];
@@ -160,6 +211,15 @@ for (const r of publicRows) {
   seen.add(slug);
   const city = CITY[select(p['城市'])];
   if (!city) { console.warn(`略過（城市未設定）：${fullName}`); continue; }
+  const cover = await downloadCover(p['封面照']?.files, slug)
+    .then((c) => (c.src ? c : coverFromPdfFiles(p['建案PDF']?.files, slug)));
+  const coverFile = cover.src ? await readFile(`public${cover.src}`) : null;
+  const gallery = p['圖庫']?.files?.length
+    ? await downloadGallery(p['圖庫'].files, slug)
+    : await galleryFromPdfFiles(p['建案PDF']?.files, slug, coverFile);
+  // 卡片左右滑：封面＋相簿前幾張的小圖
+  const thumbs = [];
+  for (const src of [cover.src, ...gallery.map((g) => g.src)].filter(Boolean).slice(0, CARD_SLIDES)) thumbs.push(await thumb(src));
   projects.push({
     slug,
     name: beforeParen(fullName),
@@ -178,10 +238,10 @@ for (const r of publicRows) {
       : await geocode(beforeParen(text(p['地址'])), text(p['區域']), city),
     completion: p['預計完工']?.date?.start ?? '',
     featured: checked(p['首頁精選']),
-    ...(await downloadCover(p['封面照']?.files, slug)
-      .then((c) => (c.src ? c : coverFromPdfFiles(p['建案PDF']?.files, slug)))
-      .then(({ src, landscape }) => ({ image: src, landscape }))),
-    gallery: await downloadGallery(p['圖庫']?.files, slug),
+    image: cover.src,
+    landscape: cover.landscape,
+    gallery,
+    thumbs,
     notionCreated: r.created_time, // 上傳到 Notion 的時間，網站依此排序（新的在前）
     notionUpdated: r.last_edited_time,
   });

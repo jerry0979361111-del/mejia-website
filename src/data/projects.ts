@@ -20,7 +20,8 @@ export type Project = {
   image: string;
   landscape: boolean;
   geo: [number, number] | null; // [緯度, 經度]，sync 時由地址轉換
-  gallery: { src: string; w: number; h: number }[]; // Notion「圖庫」欄位
+  gallery: { src: string; w: number; h: number }[]; // Notion「圖庫」欄位；沒有的話從建案PDF抓
+  thumbs?: string[]; // 卡片左右滑用的小圖（第一張是封面）
 };
 
 export const typeLabel = { apt: '公寓', town: '連排別墅', house: '獨棟' } as const;

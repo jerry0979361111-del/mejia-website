@@ -689,3 +689,22 @@ a.member{display:block}
   .chat-body{order:4}
   .chat-note{order:5}
 }
+
+/* 建案圖左右滑（Slides.astro）：卡片與建案內頁主圖共用 */
+.slides{position:relative;height:100%}
+.slides-track{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;position:relative;z-index:2}
+.slides-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:block;background:var(--sand-2)}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.card .badges{z-index:3;pointer-events:none}
+.slides-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .25s;box-shadow:0 4px 14px -6px rgba(0,0,0,.4)}
+.slides-btn.prev{left:12px}
+.slides-btn.next{right:12px}
+.slides-btn[hidden]{display:none}
+.slides:hover .slides-btn,.slides-btn:focus-visible{opacity:1}
+.slides-dots{position:absolute;left:0;right:0;bottom:12px;z-index:3;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.slides-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 3px rgba(0,0,0,.35);transition:.25s}
+.slides-dots i.on{background:#fff;width:18px;border-radius:4px}
+@media (hover:none){.slides-btn{display:none}}
+.card:hover .slides .slide img{transform:none}
+.pj-hero .slides-btn{width:46px;height:46px;font-size:28px}

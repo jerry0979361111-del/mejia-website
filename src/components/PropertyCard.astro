@@ -4,13 +4,18 @@ import type { Project } from '../data/projects';
 import { typeLabel, stageLabel, projectUrl } from '../data/projects';
 import { cityName } from '../data/cities';
 import ShareButton from './ShareButton.astro';
+import Slides from './Slides.astro';
 
 interface Props { project: Project; wide?: boolean; set?: string; hidden?: boolean }
 const { project: p, wide = false, set, hidden = false } = Astro.props;
+// 卡片用 800px 小圖；有多張就可以左右滑
+const thumbs = p.thumbs?.length ? p.thumbs : p.image ? [p.image] : [];
 ---
 <article class:list={['card', 'rv', { wide, hide: hidden }]} data-set={set} data-city={p.city} data-type={p.type} data-stage={p.stage} data-slug={p.slug}>
   <div class="ph">
-    {p.image ? <img src={p.image} alt="" loading="lazy"> : <div class="ph-empty" aria-hidden="true"><span>{p.name}</span></div>}
+    {thumbs.length > 1
+      ? <Slides images={thumbs} alt={p.name} href={projectUrl(p)} />
+      : thumbs.length ? <img src={thumbs[0]} alt="" loading="lazy" decoding="async"> : <div class="ph-empty" aria-hidden="true"><span>{p.name}</span></div>}
     <div class="badges"><span class="badge hot">{stageLabel[p.stage]}</span><span class="badge">{typeLabel[p.type]}</span></div>
   </div>
   <div class="body">
@@ -24,3 +29,8 @@ const { project: p, wide = false, set, hidden = false } = Astro.props;
   </div>
   <ShareButton url={projectUrl(p)} title={`${p.name}｜${cityName(p.city)}新建案`} text={`${p.name}｜${cityName(p.city)} ${p.suburb}${p.price ? `，${p.price}` : ''}`} slug={p.slug} />
 </article>
+
+<script>
+  import { initSlides } from '../scripts/slides';
+  initSlides();
+</script>

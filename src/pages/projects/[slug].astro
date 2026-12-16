@@ -7,6 +7,7 @@ import ShareButton from '../../components/ShareButton.astro';
 import ProjectLocation from '../../components/ProjectLocation.astro';
 import ProjectDetails, { type Details } from '../../components/ProjectDetails.astro';
 import ProjectNearby from '../../components/ProjectNearby.astro';
+import Slides from '../../components/Slides.astro';
 import { cityName } from '../../data/cities';
 import { projects, projectUrl, typeLabel, stageLabel, type Project } from '../../data/projects';
 import { site } from '../../data/site';
@@ -35,6 +36,9 @@ const facts: [string, string][] = [
 const detailFiles = import.meta.glob<Details>('../../data/project-details/*.json', { eager: true, import: 'default' });
 const details = detailFiles[`../../data/project-details/${p.slug}.json`];
 
+// 主圖：封面＋相簿前 4 張可左右滑
+const heroImages = [p.image, ...p.gallery.slice(0, 4).map((g) => g.src)].filter(Boolean);
+
 const related = projects.filter((x) => x.city === p.city && x.slug !== p.slug).slice(0, 3);
 ---
 <BaseLayout title={`${p.name}｜${cityName(p.city)}新建案｜澳洲美家 Mejia`} description={p.desc} image={p.image || undefined}>
@@ -46,7 +50,9 @@ const related = projects.filter((x) => x.city === p.city && x.slug !== p.slug).s
         <a href={`/projects/?city=${p.city}`}>{cityName(p.city)}</a><span aria-hidden="true">/</span>
         <span>{p.name}</span>
       </nav>
-      {p.image && <div class="pj-hero"><img src={p.image} alt={p.name}></div>}
+      {heroImages.length > 1
+        ? <div class="pj-hero"><Slides images={heroImages} alt={p.name} eager /></div>
+        : p.image && <div class="pj-hero"><img src={p.image} alt={p.name} fetchpriority="high"></div>}
 
       <div class="pj-grid">
         <div>
@@ -112,6 +118,8 @@ const related = projects.filter((x) => x.city === p.city && x.slug !== p.slug).s
 </BaseLayout>
 
 <script>
+  import { initSlides } from '../../scripts/slides';
+  initSlides();
   // 相簿放大檢視：點縮圖開啟；← → 鍵或左右滑動切換；Esc 或點背景關閉
   const dlg = document.getElementById('lightbox') as HTMLDialogElement | null;
   if (dlg) {

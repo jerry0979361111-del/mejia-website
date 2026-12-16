@@ -9,7 +9,7 @@ const { project: p } = Astro.props;
 
 const others = projects
   .filter((x) => x.geo && x.slug !== p.slug && x.city === p.city)
-  .map((x) => ({ name: x.name, url: projectUrl(x), image: x.image, price: x.price, loc: `${cityName(x.city)} · ${x.suburb}`, geo: x.geo }));
+  .map((x) => ({ name: x.name, url: projectUrl(x), image: x.thumbs?.[0] || x.image, price: x.price, loc: `${cityName(x.city)} · ${x.suburb}`, geo: x.geo }));
 const here = { name: p.name, loc: `${cityName(p.city)} · ${p.suburb}`, geo: p.geo };
 const gmap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.address || `${p.name} ${p.suburb}`)}`;
 ---
