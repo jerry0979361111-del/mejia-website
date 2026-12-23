@@ -8,7 +8,7 @@
 封面照: melbourne-stamp-duty-foreign-buyers.jpg
 審稿意見: "由舊站 mejia.au 搬移（原網址 https://www.mejia.au/melbourne-stamp-duty-foreign-buyers/）"
 ---
-> **2026 年 12 月更新：**本文介紹的是 2024 年 10 月公布、為期 12 個月的維州預售屋印花稅限時減免，相關期限與條件可能已調整。最新規定請以[維州稅務局（SRO）](https://www.sro.vic.gov.au/)公告為準，並於簽約前向律師確認；也可以用[交易成本試算](/calculator/)先估算現行稅費。
+> **2026 年 12 月更新：**本文介紹的是 2024 年 10 月公布、為期 12 個月的維州預售屋印花稅限時減免，相關期限與條件可能已調整。最新規定請以[維州稅務局（SRO）](https://www.sro.vic.gov.au/)公告為準，並於簽約前向律師確認；也可以用[交易成本試算](/calculator/)先估算現行稅費。三州現行印花稅與海外買家附加稅整理，請見[澳洲印花稅比較：新州、維州、昆州海外買家附加稅](/insights/australia-stamp-duty-foreign-buyers-nsw-vic-qld/)。
 
 Updated on 3/24/2025
 
