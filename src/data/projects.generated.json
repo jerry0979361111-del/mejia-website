@@ -1,5 +1,57 @@
 [
   {
+    "slug": "eight-10",
+    "name": "Eight 10",
+    "city": "sydney",
+    "suburb": "Gordon",
+    "type": "apt",
+    "stage": "pre",
+    "use": "學區房",
+    "price": "1 房 A$71.4 萬起",
+    "desc": "雪梨傳統富人區上北岸 Gordon，澳洲知名開發商 Ecove Group 打造，共 180 戶、28 層，為上北岸少見的高層住宅。項目正對 Gordon Centre 購物中心，步行即達 Gordon 火車站，鄰近多所雪梨知名私立學校，包括 Ravenswood 女校及 Knox Grammar 男校，深受重視子女教育的家庭青睞。",
+    "developer": "Ecove Group",
+    "address": "810 Pacific Highway, Gordon NSW 2072",
+    "geo": [
+      -33.75455,
+      151.15173
+    ],
+    "completion": "2028-12-31",
+    "featured": false,
+    "image": "/img/projects/eight-10.webp",
+    "landscape": true,
+    "gallery": [
+      {
+        "src": "/img/projects/eight-10-1.webp",
+        "w": 1600,
+        "h": 801
+      },
+      {
+        "src": "/img/projects/eight-10-2.webp",
+        "w": 1600,
+        "h": 801
+      },
+      {
+        "src": "/img/projects/eight-10-3.webp",
+        "w": 1600,
+        "h": 801
+      },
+      {
+        "src": "/img/projects/eight-10-4.webp",
+        "w": 1600,
+        "h": 801
+      }
+    ],
+    "thumbs": [
+      "/img/projects/eight-10-sm.webp",
+      "/img/projects/eight-10-1-sm.webp",
+      "/img/projects/eight-10-2-sm.webp",
+      "/img/projects/eight-10-3-sm.webp",
+      "/img/projects/eight-10-4-sm.webp"
+    ],
+    "notionCreated": "2026-12-23T03:02:00.000Z",
+    "notionUpdated": "2026-12-23T03:03:00.000Z"
+  },
+  {
     "slug": "new-johnston",
     "name": "New Johnston",
     "city": "melbourne",
@@ -8,7 +60,7 @@
     "stage": "pre",
     "use": "學區房",
     "price": "2 房 A$94 萬起",
-    "desc": "市中心以東 2 公里，僅 46 戶低密度規劃，7 星級節能設計，如屋頂太陽能與雨水收集。202 號公車線直達墨爾本大學與市中心，更鄰近 Geelong Grammar Toorak、Camberwell Grammar、Trinity Grammar、Xavier College、MLC 女校等東區百年名校，最 Local 的區域與最道地的校區網。",
+    "desc": "市中心以東 2 公里，僅 46 戶低密度規劃，7 星級節能設計，如屋頂太陽能與雨水收集。202 號公車線直達墨爾本大學與市中心，更鄰近 Camberwell Grammar、Trinity Grammar、Xavier College、MLC 女校等東區百年名校，最 Local 的區域與最道地的校區網。",
     "developer": "DCF Property",
     "address": "400 Johnston Street, Abbotsford VIC 3067",
     "geo": [
@@ -49,7 +101,7 @@
       "/img/projects/new-johnston-4-sm.webp"
     ],
     "notionCreated": "2026-12-16T11:32:00.000Z",
-    "notionUpdated": "2026-12-16T11:38:00.000Z"
+    "notionUpdated": "2026-12-18T09:53:00.000Z"
   },
   {
     "slug": "ruby-ruby",
@@ -2170,8 +2222,8 @@
     "type": "apt",
     "stage": "now",
     "use": "學區房",
-    "price": "1 房 A$113 萬起",
-    "desc": "Aqualand 在北雪梨的地標現房，Woods Bagot 設計、共 386 戶，距 Victoria Cross 地鐵站僅 180 公尺，樓下自帶餐飲街，步行可達多所北岸名校。",
+    "price": "1 房 A$116 萬起",
+    "desc": "雪梨下北岸 North Sydney 核心商業區，由澳洲知名開發商 Aqualand 打造、國際建築事務所 Woods Bagot 設計，386 戶已完工全新精品住宅。步行即可抵達 Victoria Cross 地鐵站，搭乘地鐵一站直達 Barangaroo 金融商業區，往北則可直達 Chatswood 華人商圈。",
     "developer": "Aqualand",
     "address": "168 Walker Street, North Sydney NSW 2060",
     "geo": [
@@ -2182,11 +2234,36 @@
     "featured": false,
     "image": "/img/projects/aura.webp",
     "landscape": true,
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "/img/projects/aura-1.webp",
+        "w": 1250,
+        "h": 882
+      },
+      {
+        "src": "/img/projects/aura-2.webp",
+        "w": 1250,
+        "h": 882
+      },
+      {
+        "src": "/img/projects/aura-3.webp",
+        "w": 1250,
+        "h": 881
+      },
+      {
+        "src": "/img/projects/aura-4.webp",
+        "w": 1250,
+        "h": 881
+      }
+    ],
     "thumbs": [
-      "/img/projects/aura-sm.webp"
+      "/img/projects/aura-sm.webp",
+      "/img/projects/aura-1-sm.webp",
+      "/img/projects/aura-2-sm.webp",
+      "/img/projects/aura-3-sm.webp",
+      "/img/projects/aura-4-sm.webp"
     ],
     "notionCreated": "2026-07-16T10:40:00.000Z",
-    "notionUpdated": "2026-12-06T21:52:00.000Z"
+    "notionUpdated": "2026-12-23T02:04:00.000Z"
   }
 ]
