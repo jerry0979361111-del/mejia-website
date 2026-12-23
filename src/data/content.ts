@@ -2,15 +2,29 @@
 
 import { cityList, cityCountZh } from './cities';
 
-export const steps = [
-  { no: '簽訂購屋意向書', sub: 'EOI', title: '簽訂購屋意向書（EOI）', body: '選定建案與戶別後簽署意向書並支付小額保留金，開發商會先為你保留這一戶。' },
-  { no: '開發商寄出合同', sub: 'Contract Issued', title: '開發商寄出合同', body: '開發商律師寄出正式買賣電子合同到買家信箱，美家協助安排你的澳洲律師審閱條款。' },
-  { no: '簽訂買賣合同', sub: 'Exchange', title: '簽訂買賣合同', body: '確認條款無誤後雙方簽署，合同正式生效。海外買家若需取得 FIRB 許可，合同須在簽署時就寫明以取得許可或豁免證書為條件。' },
-  { no: '申請 FIRB', sub: 'Government Approval', title: '申請 FIRB', body: '海外買家須向澳洲外國投資審查委員會（FIRB）申請購屋許可，由美家與律師協助送件。' },
-  { no: '交付頭期款', sub: '10–20%', title: '交付頭期款（10–20%）', body: '款項存入律師信託帳戶保管，直到交屋才會撥付給開發商。' },
-  { no: '通知驗屋', sub: '準備貸款', title: '通知驗屋、準備貸款', body: '建案完工前開發商會發出通知，這時開始辦理貸款與驗屋。' },
-  { no: '繳納印花稅', sub: 'Stamp Duty', title: '繳納印花稅（Stamp Duty）', body: '印花稅是買房時的一次性費用，金額依房產價值、所在州或領地、買家身分及購屋用途而定。律師會協助你確認金額與繳納期限；海外買家另需繳納附加印花稅，可先用「美家｜海外買家印花稅試算」初算。', link: '/calculator/#cost' },
-  { no: '繳付尾款與交屋', sub: '80–90%', title: '繳付尾款與交屋（80–90%）', body: '完成驗屋與貸款撥款，取得鑰匙。未來出租出售事宜，美家管理團隊將為您服務。' },
+export const steps: { no: string; sub: string; title: string; body: string; link?: string; detail?: string }[] = [
+  { no: '簽訂購屋意向書', sub: 'EOI', title: '簽訂購屋意向書（EOI）', body: '選定建案與戶別後簽署意向書並支付小額保留金，開發商會先為你保留這一戶。',
+    detail: `<div class="pd-box"><p>正式提交 EOI 需要買家以下資訊：</p><ul><li>護照全名（英文）</li><li>聯絡地址（英文）</li><li>聯絡手機</li><li>聯絡信箱</li><li>喜歡的房號，至少 2 個</li><li>護照截圖</li><li>EOI 保留金匯款截圖</li></ul></div>
+<figure class="pd-img"><img src="/img/process/eoi-1.webp" alt="購買意向書 EOI 第一頁" width="1092" height="1540" loading="lazy"></figure>
+<figure class="pd-img"><img src="/img/process/eoi-2.webp" alt="購買意向書 EOI 第二頁" width="1092" height="1542" loading="lazy"></figure>` },
+  { no: '開發商寄出合同', sub: 'Contract Issued', title: '開發商寄出合同', body: '開發商律師寄出正式買賣電子合同到買家信箱，美家協助安排你的澳洲律師審閱條款。',
+    detail: `<p class="pd-strong">澳洲美家將錄音、錄影留底。目前台、澳只有我們這樣做。</p>
+<figure class="pd-img pd-small"><img src="/img/process/contract-video.webp" alt="視訊說明合同並錄影留存" width="710" height="742" loading="lazy"></figure>` },
+  { no: '簽訂買賣合同', sub: 'Exchange', title: '簽訂買賣合同', body: '確認條款無誤後雙方簽署，合同正式生效。海外買家若需取得 FIRB 許可，合同須在簽署時就寫明以取得許可或豁免證書為條件。',
+    detail: `<h4>冷靜期 Cooling-off Period</h4><p>買方於法定冷靜期內可取消買賣契約，但須依規定支付解約費。</p><ul><li>維州：3 工作天｜0.2%</li><li>新州：5 工作天｜0.25%</li><li>昆州：5 工作天｜0.25%</li></ul>
+<figure class="pd-img"><img src="/img/process/cooling-off-vic.webp" alt="維州買賣合同 Contract of sale of land 冷靜期說明" width="1200" height="965" loading="lazy"></figure>` },
+  { no: '申請 FIRB', sub: 'Government Approval', title: '申請 FIRB', body: '海外買家須向澳洲外國投資審查委員會（FIRB）申請購屋許可，由美家與律師協助送件。',
+    detail: `<p>申請 FIRB 前可先下載 <strong>myID</strong> 數位身分驗證 App；律師代辦時，依官方指示透過手機完成 4 位數驗證碼確認。</p>
+<figure class="pd-img"><img src="/img/process/myid-zh.webp" alt="myID 繁體中文說明" width="1200" height="1735" loading="lazy"></figure>` },
+  { no: 'AML 資金來源聲明', sub: 'Source of Funds Declaration', title: 'AML 資金來源聲明', body: 'AML 資金來源聲明（Source of Funds Declaration）是由買家或付款人簽署的正式書面文件，用來向受監管機構說明購屋款項的具體來源管道、合法性，並承諾資金不涉及洗錢或非法活動。',
+    detail: `<p class="pd-links"><a class="btn btn-gold" href="/process/aml/">閱讀：澳洲房產 AML 資金來源聲明 <span class="arrow">→</span></a> <a class="btn btn-ghost-light" href="/files/mejia-aml-source-of-funds.pdf" target="_blank" rel="noopener" download>下載 PDF</a></p>` },
+  { no: '交付頭期款', sub: '10–20%', title: '交付頭期款（10–20%）', body: '款項存入律師信託帳戶保管，直到交屋才會撥付給開發商。',
+    detail: `<ul><li><span class="pd-pct">10%</span> → 律師信託專戶</li><li><span class="pd-pct">90%</span> → 買家信託專戶［買家律師名下］</li><li>律師信託帳戶受到銀行法、律師法、公立第三方機構監管。</li></ul>` },
+  { no: '繳納印花稅', sub: 'Stamp Duty', title: '繳納印花稅（Stamp Duty）', body: '印花稅是買房時的一次性費用，金額依房產價值、所在州或領地、買家身分及購屋用途而定。律師會協助你確認金額與繳納期限；海外買家另需繳納附加印花稅，可先用「美家｜海外買家印花稅試算」初算。', link: '/calculator/#cost',
+    detail: `<ul><li><strong>維州：</strong>交屋時繳稅；交屋前取得澳洲公民或 PR 身分，可能免海外買家附加稅。</li><li><strong>昆州：</strong>簽約後須依規定申報、繳稅；海外買家身分原則以簽約時認定。</li><li><strong>新州：</strong>通常簽約後 3 個月內繳稅；交屋前身分改變，符合條件可申請附加稅退還。</li></ul><p class="pd-note">以上為一般住宅購買原則，實際依契約、身分條件及各州稅務規定為準。資料更新｜2026 年 12 月</p>` },
+  { no: '驗房、交房＆尾款', sub: 'Inspection · Settlement · Balance Payment', title: '驗房、交房與尾款', body: '建案完工前開發商會發出通知，這時開始辦理貸款與驗屋。完成驗屋與貸款撥款，取得鑰匙。未來出租出售事宜，美家管理團隊將為您服務。',
+    detail: `<h4>驗屋與瑕疵修繕</h4><ul><li>台灣：原則上先驗屋、完成約定瑕疵修繕，再正式交屋。</li><li>澳洲：交屋前安排驗屋，交屋後仍可依契約及法定保固要求修繕瑕疵。</li><li>一般常見約 3 個月瑕疵擔保責任。</li><li>部分建案設有 3–12 個月瑕疵修繕期，實際依契約及各州法規為準。</li></ul>
+<h4>交屋後的代租代管</h4><ul><li>管理費：約租金的 6.6%（含 0.6% GST 消費稅）</li><li>招租服務費：約 2 週租金</li><li>收支明細：每月提供對帳單，列明租金收入及各項支出</li><li>租金撥款：扣除管理費及相關費用後，將剩餘租金匯入屋主指定帳戶</li></ul>` },
 ];
 
 // 美家的四個服務特色（首頁 Why Mejia 與 /about/ 共用）
@@ -38,7 +52,7 @@ export const news = {
 };
 
 export const chatAnswers: { q: string; key: string; a: string }[] = [
-  { key: 'flow', q: '買房流程怎麼走？', a: '澳洲買新成屋大致是八個步驟：\n1. 簽意向書（EOI）\n2. 開發商寄出合同\n3. 簽訂買賣合同\n4. 申請 FIRB\n5. 付頭期款 10–20%\n6. 通知驗屋、準備貸款\n7. 繳納印花稅（Stamp Duty）\n8. 付尾款、交屋\n\n每一步美家都會有專人帶你完成。' },
+  { key: 'flow', q: '買房流程怎麼走？', a: '澳洲買新成屋大致是八個步驟：\n1. 簽意向書（EOI）\n2. 開發商寄出合同\n3. 簽訂買賣合同\n4. 申請 FIRB\n5. AML 資金來源聲明\n6. 付頭期款 10–20%\n7. 繳納印花稅（Stamp Duty）\n8. 驗房、交房與尾款\n\n每一步美家都會有專人帶你完成。' },
   { key: 'city', q: '你們服務哪些城市？', a: `我們服務${cityList}${cityCountZh}座城市，台北和昆士蘭都有團隊。` },
   { key: 'pay', q: '頭期款要準備多少？', a: '一般簽約後需準備總價 10–20% 的頭期款，存入律師信託帳戶；交屋時再付其餘 80–90%（可搭配貸款）。\n\n可以用頁面上的「房貸月付試算」先抓個大概。' },
   { key: 'human', q: '我想找真人顧問', a: '沒問題，請在下方表單留下聯絡方式，顧問會在一個工作天內與你聯繫。\n台北辦公室：+886 2 2932 1111' },

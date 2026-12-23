@@ -2,7 +2,7 @@
 // 購房步驟（可點選，步驟數依 content.ts 的 steps 自動調整）。首頁與之後的 /process/ 頁共用。
 import { steps } from '../data/content';
 // variant="list"（/process/ 頁）：電腦版左右兩欄、點選展開說明；手機版 1–8 由上到下全部展開
-interface Props { variant?: 'list' }
+interface Props { variant?: 'list' | 'accordion' }
 const { variant } = Astro.props;
 const half = Math.ceil(steps.length / 2);
 const cols = [
@@ -12,7 +12,27 @@ const cols = [
 const no = (i: number) => String(i + 1).padStart(2, '0');
 const zh = '零一二三四五六七八九十'[steps.length];
 ---
-{variant === 'list' ? (
+{variant === 'accordion' ? (
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="eyebrow">How It Works</div><h2>澳洲購房{zh}步驟</h2><p class="lead">從簽意向書到交屋，每一步要做什麼。點選步驟查看細節。</p></div>
+    </div>
+    <div class="pacc rv">
+      {steps.map((s, i) => (
+        <details class="pacc-item" id={`step-${i + 1}`}>
+          <summary><span class="pacc-no">/{no(i)}</span><span class="pacc-t"><strong>{s.no}</strong><small>{s.sub}</small></span><span class="pacc-x" aria-hidden="true">+</span></summary>
+          <div class="pacc-body">
+            <p class="pacc-lead">{s.body}{s.link && <> <a class="pacc-calc" href={s.link}>前往試算 →</a></>}</p>
+            {s.detail && <div class="pacc-detail" set:html={s.detail} />}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<dialog class="lightbox" id="pacc-lb" aria-label="放大圖片"><img alt=""><button type="button" class="lb-close" aria-label="關閉">×</button></dialog>
+) : variant === 'list' ? (
 <section class="process" id="process">
   <div class="wrap">
     <div class="sec-head rv">
@@ -57,6 +77,16 @@ const zh = '零一二三四五六七八九十'[steps.length];
 )}
 
 <script define:vars={{ steps }}>
+  // 購房流程手風琴：圖片點了放大
+  const lb = document.getElementById('pacc-lb');
+  if (lb) {
+    const img = lb.querySelector('img');
+    document.querySelectorAll('.pacc-detail img').forEach((im) => im.addEventListener('click', () => { img.src = im.src; img.alt = im.alt; lb.showModal(); }));
+    lb.addEventListener('click', (e) => { if (e.target === lb || e.target.closest('.lb-close')) lb.close(); });
+    // 網址帶 #step-5 時直接展開那一步
+    const t = location.hash && document.querySelector(location.hash);
+    if (t && t.tagName === 'DETAILS') t.open = true;
+  }
   document.querySelectorAll('.flow-col').forEach((col) => {
     const items = [...col.querySelectorAll('.flow-step')];
     items.forEach((it) => {

@@ -1,0 +1,61 @@
+---
+// 澳洲房產 AML 資金來源聲明（購房流程第 5 步的延伸說明；內容同 public/files/mejia-aml-source-of-funds.pdf）
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import ContactSection from '../../components/ContactSection.astro';
+
+const timeline = [
+  { t: '委任仲介時', s: '' },
+  { t: '出價或接受出價時', s: '成為成功買家後' },
+  { t: '簽約或交換合約前', s: '檢查完成前，交易可能無法推進', on: true },
+  { t: '交易內容變動時', s: '業者可能要求更新資料' },
+];
+const cards = [
+  { h: '身分證明', who: '每位買家都需要', items: ['附照片的證件：護照或駕照', '需顯示全名、住址、出生日期'] },
+  { h: '資金來源證明', who: '最容易卡關的一關', hl: true, items: ['薪資：薪資單或雇主證明', '會計師簽署的確認信', '售房所得：交易紀錄或產權文件', '繼承：遺產執行人信函', '贈與或海外匯款：依業者要求提供說明'] },
+  { h: '財富來源證明', who: '較高風險時才需要', items: ['會計師簽署的確認信', '現任及過去雇主的薪資紀錄', '遺產執行人信函', '售房交易紀錄或產權文件'] },
+];
+---
+<BaseLayout title="澳洲房產 AML 資金來源聲明｜澳洲美家 Mejia" description="2026 年 7 月 1 日起，澳洲反洗錢法規適用於房地產業。整理誰會詢問資金來源、什麼時候問，以及身分、資金來源與財富來源三類證明文件。">
+  <PageHead title="澳洲房產 AML 資金來源聲明" crumbs={[{ label: '購房流程', href: '/process/' }]} eyebrow="Source of Funds" lead="自 2026 年 7 月 1 日起，澳洲反洗錢及反資恐（AML/CTF）法規適用於房地產業，買房時可能被要求說明購屋資金的來源。" />
+
+  <section style="padding-top:clamp(24px,4vw,40px)">
+    <div class="wrap" style="max-width:960px">
+      <div class="prose rv">
+        <p>自 2026 年 7 月 1 日起，澳洲反洗錢及反資恐（AML/CTF）法規適用於房地產業，包括：房地產仲介、買方仲介，以及部分開發商的自售團隊。這些業者須對客戶做「客戶盡職調查」（CDD），內容可能包括詢問購屋資金的來源。</p>
+
+        <h2>適用對象</h2>
+        <p>房地產仲介、買方仲介；開發商自行銷售、未經獨立仲介居間時，開發商本身也在範圍內。租賃與物業管理不在這次改革範圍。</p>
+
+        <h2>誰會問、何時會問</h2>
+        <p>詢問的是受監管的業者：房地產仲介、買方仲介、部分開發商自售團隊。<strong>簽約前就可能被要求提供身分與資金來源資料</strong>，購屋過程中可能被詢問的時間點如下，實際以業者通知為準：</p>
+        <ol class="aml-timeline">
+          {timeline.map((x, i) => (
+            <li class:list={{ on: x.on }}><span class="d">{i + 1}</span><span class="t"><b>{x.t}</b>{x.s && <small>{x.s}</small>}</span></li>
+          ))}
+        </ol>
+
+        <h2>可作為證明的文件</h2>
+        <p><strong>提前備好三類文件，簽約前不卡關。</strong>資金來源是每筆購屋都可能被問的；財富來源多在較高風險時才需要。</p>
+      </div>
+      <div class="aml-cards rv">
+        {cards.map((c, i) => (
+          <div class:list={['aml-card', { hl: c.hl }]}>
+            <h3>{i + 1}. {c.h}</h3>
+            <p class="who">{c.who}</p>
+            <ul>{c.items.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <div class="aml-co rv"><strong>以公司或信託名義購買，另需準備：</strong>最終擁有或控制者的資料；公司或信託文件依業者要求。</div>
+      <p class="tax-note rv" style="margin-top:14px">文件為 AUSTRAC 舉例，非完整清單；實際文件以仲介或開發商要求為準。</p>
+
+      <div class="aml-actions rv">
+        <a class="btn btn-primary" href="/files/mejia-aml-source-of-funds.pdf" target="_blank" rel="noopener" download>下載 PDF <span class="arrow">→</span></a>
+        <a class="btn btn-line" href="/process/#step-5">回到購房流程</a>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection />
+</BaseLayout>
