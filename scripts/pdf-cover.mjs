@@ -30,11 +30,11 @@ export async function coverFromPdf(buf) {
 // 再用 8×8 縮圖指紋去掉重複或幾乎一樣的圖。回傳 PNG（最長邊縮到 1600），依面積由大到小。
 const GALLERY_PAGES = 30;
 export async function fingerprint(buf) {
-  const px = await sharp(buf).resize(8, 8, { fit: 'fill' }).greyscale().raw().toBuffer();
+  const px = await sharp(buf).flatten({ background: '#ffffff' }).resize(8, 8, { fit: 'fill' }).greyscale().raw().toBuffer();
   return [...px];
 }
 const fpDistance = (a, b) => a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / a.length;
-export const isDuplicate = (fp, list, threshold = 10) => list.some((x) => fpDistance(fp, x) < threshold);
+export const isDuplicate = (fp, list, threshold = 14) => list.some((x) => fpDistance(fp, x) < threshold);
 
 export async function imagesFromPdf(buf, max = 6) {
   const pdf = await getDocumentProxy(new Uint8Array(buf));
@@ -50,7 +50,7 @@ export async function imagesFromPdf(buf, max = 6) {
       const mean = channels.slice(0, 3).reduce((s, c) => s + c.mean, 0) / 3;
       const stdev = channels.slice(0, 3).reduce((s, c) => s + c.stdev, 0) / 3;
       // 平面圖／文字頁：平均很亮；色塊底圖：幾乎沒有變化
-      if (mean > 215 || stdev < 28) continue;
+      if (mean > 215 || mean < 40 || stdev < 28) continue;
       found.push({ png, area: img.width * img.height, page });
     }
   }

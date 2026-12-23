@@ -19,6 +19,8 @@ const OUT_FILE = 'src/data/projects.generated.json';
 const GEO_CACHE = 'scripts/geocode-cache.json';
 const PDF_CACHE = '.cache/pdf-covers'; // 從 PDF 抓出的封面（PDF 沒換就不重抓）
 const PDF_GALLERY_CACHE = '.cache/pdf-gallery'; // 從 PDF 抓出的多張建案圖
+// 從 PDF 抓錯的圖（logo、材質、平面圖等）：依 8×8 指紋排除，換下一張候選圖（scripts/gallery-exclude.json）
+const EXCLUDE = JSON.parse(await readFile('scripts/gallery-exclude.json', 'utf8').catch(() => '{}'));
 const CARD_SLIDES = 5; // 建案卡片最多幾張可左右滑（含封面）
 const THUMB = 800; // 卡片用小圖寬度
 const STATE = { sydney: 'NSW', melbourne: 'VIC', brisbane: 'QLD', goldcoast: 'QLD', perth: 'WA' };
@@ -112,17 +114,19 @@ async function galleryFromPdfFiles(files, slug, coverFile) {
   if (!pngs) {
     const pdf = await fetchPdf(url, slug);
     if (!pdf) return [];
-    const imgs = await imagesFromPdf(pdf, CARD_SLIDES + 1).catch((e) => (console.warn(`PDF 多圖讀取失敗（${slug}）：${e.message}`), []));
+    const imgs = await imagesFromPdf(pdf, CARD_SLIDES + 5).catch((e) => (console.warn(`PDF 多圖讀取失敗（${slug}）：${e.message}`), []));
     await mkdir(dir, { recursive: true });
     pngs = [];
     for (const [i, png] of imgs.entries()) { await writeFile(`${dir}/${i}.png`, png); pngs.push(`${i}.png`); }
     await writeFile(`${dir}/list.json`, JSON.stringify(pngs));
   }
   const coverFp = coverFile ? [await fingerprint(coverFile).catch(() => null)].filter(Boolean) : [];
+  const excluded = (EXCLUDE[slug] ?? []).map((h) => h.match(/../g).map((x) => parseInt(x, 16)));
   const out = [];
   for (const name of pngs) {
     const png = await readFile(`${dir}/${name}`);
-    if (isDuplicate(await fingerprint(png), coverFp)) continue;
+    const fp = await fingerprint(png);
+    if (isDuplicate(fp, coverFp) || isDuplicate(fp, excluded)) continue;
     const n = out.length + 1;
     const info = await sharp(png).resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(`${IMG_DIR}/${slug}-${n}.webp`);
     out.push({ src: `/img/projects/${slug}-${n}.webp`, w: info.width, h: info.height });
